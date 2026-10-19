@@ -342,67 +342,158 @@
         <h2>Proteine: Meisterwerke der Faltung und Architektur</h2>
         <p class="hero-desc">
           Gelatine wird aus Kollagen gewonnen – dem häufigsten Protein tierischen Bindegewebes.
-          Um zu verstehen, warum Gelatine geliert, müssen wir die Hierarchie der Proteinstrukturen
-          von den Aminosäure-Bausteinen bis zum dreidimensionalen Netzwerk untersuchen.
+          Um zu verstehen, warum Gelatine geliert, untersuchen wir die Hierarchie der Proteinstrukturen
+          von den monomeren Aminosäure-Bausteinen über die Peptidbindung bis zum elastischen Raumnetzwerk.
         </p>
       </div>
 
-      <!-- Stufe 1: Aminosäuren-Baukasten -->
+      <!-- Stufe 1: Aminosäuren-Baukasten & Chiralität -->
       <div class="card content-card">
         <div class="card-header-badge">Stufe 1 • Monomere Bausteine</div>
         <h3>Die Bausteine: 2-Aminosäuren (α-Aminosäuren)</h3>
         <p>
           Alle natürlichen Proteine sind aus 20 verschiedenen <strong>proteinogenen Aminosäuren</strong> aufgebaut.
-          Sie besitzen am selben zentralen Kohlenstoffatom (Cα-Atom) vier verschiedene Substituenten:
+          Sie sind bifunktionelle Verbindungen und tragen am selben zentralen Kohlenstoffatom (dem <strong>Cα-Atom</strong> bzw. C2-Atom)
+          sowohl eine basische <strong>Aminogruppe</strong> als auch eine saure <strong>Carboxygruppe</strong>.
         </p>
-        <div class="amino-acid-formula-wrap">
-          <div class="formula-box">
-            <svg class="chem-svg" viewBox="0 0 360 170" width="100%" height="170">
-              <!-- Zwitterionenstruktur schematisch -->
-              <text x="50" y="90" class="svg-chem-atom" fill="var(--color-primary)">H₃N⁺</text>
-              <line x1="90" y1="85" x2="150" y2="85" stroke="var(--color-text)" stroke-width="2.5" />
-              <text x="155" y="90" class="svg-chem-atom" fill="var(--color-text)">CH</text>
-              <line x1="165" y1="65" x2="165" y2="25" stroke="var(--color-text)" stroke-width="2.5" />
-              <text x="160" y="20" class="svg-chem-atom" fill="var(--color-accent)">R</text>
-              <line x1="185" y1="85" x2="245" y2="85" stroke="var(--color-text)" stroke-width="2.5" />
-              <text x="250" y="90" class="svg-chem-atom" fill="var(--color-danger)">COO⁻</text>
-              <text x="120" y="150" class="svg-label">Zwitterionen-Form (am isoelektrischen Punkt IE)</text>
-            </svg>
+
+        <!-- Fokuskasten: Funktionelle Gruppen & Zwitterion -->
+        <div class="focus-box protein-theme">
+          <div class="focus-box-header">
+            <div class="focus-box-title">
+              <span>🧬</span> Strukturmerkmale: Aminogruppe, Carboxygruppe &amp; Zwitterionenstruktur
+            </div>
           </div>
-          <div class="formula-explanation">
-            <ul>
-              <li><strong>Aminogruppe (-NH₂ / -NH₃⁺):</strong> Wirkt als Brønsted-Base (Protonenakzeptor).</li>
-              <li><strong>Carboxygruppe (-COOH / -COO⁻):</strong> Wirkt als Brønsted-Säure (Protonendonator).</li>
-              <li><strong>Rest R:</strong> Die funktionelle Seitenkette bestimmt die chemischen Eigenschaften (polar,
-                unpolar, sauer, basisch).</li>
-              <li><strong>Chiralität:</strong> Das Cα-Atom ist asymmetrisch substituiert (Chiralitätszentrum, Ausnahme:
-                Glycin mit R = H). Natürliche Aminosäuren liegen in der <strong>L-Konfiguration</strong> vor.</li>
-            </ul>
+          <div class="aa-explorer-grid">
+            <div class="aa-formula-card">
+              <svg class="chem-svg" viewBox="0 0 380 180" width="100%" height="180">
+                <!-- Zwitterionen-Struktur mit Farbkodierung -->
+                <!-- Aminogruppe (blau) -->
+                <rect x="25" y="65" width="75" height="40" rx="8" fill="rgba(2, 132, 199, 0.12)" stroke="var(--color-protein)" stroke-width="1.5" stroke-dasharray="3,3" />
+                <text x="62" y="90" class="svg-chem-atom" fill="var(--color-protein)" text-anchor="middle" font-weight="bold">H₃N⁺</text>
+                <text x="62" y="120" font-size="11" fill="var(--color-protein)" text-anchor="middle">Aminogruppe</text>
+                
+                <!-- Bindung zu C-alpha -->
+                <line x1="100" y1="85" x2="160" y2="85" stroke="var(--color-text)" stroke-width="2.5" />
+                
+                <!-- C Zentrum (orange markiert) -->
+                <circle cx="175" cy="85" r="18" fill="rgba(245, 158, 11, 0.15)" stroke="#f59e0b" stroke-width="2" />
+                <text x="175" y="90" class="svg-chem-atom" fill="var(--color-text)" text-anchor="middle" font-weight="bold">C</text>
+                <text x="187" y="78" font-size="14" fill="#f59e0b" font-weight="bold">*</text>
+                <text x="175" y="120" font-size="11" fill="#b45309" text-anchor="middle">Chiralitätszentrum</text>
+                
+                <!-- Rest R nach oben -->
+                <line x1="175" y1="67" x2="175" y2="35" stroke="var(--color-text)" stroke-width="2.5" />
+                <rect x="155" y="8" width="40" height="26" rx="6" fill="rgba(217, 119, 6, 0.12)" stroke="var(--color-accent)" stroke-width="1.5" />
+                <text x="175" y="26" class="svg-chem-atom" fill="var(--color-accent)" text-anchor="middle" font-weight="bold">R</text>
+
+                <!-- H nach unten -->
+                <line x1="175" y1="103" x2="175" y2="135" stroke="var(--color-text)" stroke-width="2" />
+                <text x="175" y="152" class="svg-chem-atom" fill="var(--color-text-muted)" text-anchor="middle">H</text>
+                
+                <!-- Bindung zur Carboxygruppe -->
+                <line x1="193" y1="85" x2="250" y2="85" stroke="var(--color-text)" stroke-width="2.5" />
+                
+                <!-- Carboxygruppe (rot) -->
+                <rect x="250" y="65" width="85" height="40" rx="8" fill="rgba(220, 38, 38, 0.1)" stroke="var(--color-danger)" stroke-width="1.5" stroke-dasharray="3,3" />
+                <text x="292" y="90" class="svg-chem-atom" fill="var(--color-danger)" text-anchor="middle" font-weight="bold">COO⁻</text>
+                <text x="292" y="120" font-size="11" fill="var(--color-danger)" text-anchor="middle">Carboxylatgruppe</text>
+                
+                <text x="190" y="172" font-size="11" fill="var(--color-text-muted)" text-anchor="middle" font-style="italic">Dipolare Zwitterionen-Form (am isoelektrischen Punkt IE)</text>
+              </svg>
+            </div>
+
+            <div>
+              <ul class="aa-details-list">
+                <li>
+                  <strong>Aminogruppe (−NH₂)</strong>:
+                  Wirkt durch das freie Elektronenpaar am Stickstoff als <strong>Brønsted-Base (Protonenakzeptor)</strong>. In neutraler wässriger Lösung nimmt sie ein Proton auf und liegt als positiv geladenes <strong>Ammonium-Ion (−NH₃⁺)</strong> vor.
+                </li>
+                <li>
+                  <strong>Carboxygruppe (−COOH)</strong>:
+                  Wirkt durch die stark polarisierte O−H-Bindung als <strong>Brønsted-Säure (Protonendonator)</strong>. Sie gibt ihr Proton ab und bildet das negativ geladene <strong>Carboxylat-Ion (−COO⁻)</strong>.
+                </li>
+                <li>
+                  <strong>Intramolekulare Säure-Base-Reaktion (Zwitterion)</strong>:
+                  Aminosäuren übertragen das Carboxy-Proton intramolekular auf die eigene Aminogruppe. Am <em>isoelektrischen Punkt (IE)</em> liegen sie als elektrisch neutrales, aber dipolar geladenes <strong>Zwitterion</strong> vor. Dies erklärt ihre hohen Schmelzpunkte und Salzeigenschaften!
+                </li>
+                <li>
+                  <strong>Rest R (Seitenkette)</strong>:
+                  Unterscheidet die 20 proteinogenen Aminosäuren in unpolare (z. B. Alanin, Valin), polare (z. B. Serin), saure (z. B. Asparaginsäure) und basische Reste (z. B. Lysin).
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fokuskasten: Chiralität & Fischer-Projektion -->
+        <div class="focus-box protein-theme">
+          <div class="focus-box-header">
+            <div class="focus-box-title">
+              <span>🪞</span> Molekülgeometrie: Chiralität, Enantiomere &amp; Fischer-Projektion
+            </div>
+          </div>
+
+          <p>
+            Ein Kohlenstoffatom mit <strong>vier chemisch unterschiedlichen Substituenten</strong> wird als 
+            <strong>Chiralitätszentrum</strong> (asymmetrisches C-Atom, C*) bezeichnet.
+            Moleküle mit Chiralitätszentrum verhalten sich wie <strong>Bild und Spiegelbild</strong>, die sich im dreidimensionalen
+            Raum durch keine Drehung zur Deckung bringen lassen (<strong>Enantiomere / Händigkeit</strong>).
+          </p>
+
+          <!-- Interaktiver Aminosäure- & Chiralitäts-Inspector -->
+          <div class="chem-step-explorer">
+            <div style="margin-bottom: 0.85rem; font-weight: 700; color: var(--color-protein); font-size: 0.95rem;">
+              🔬 Interaktiver Struktur-Inspector: Wähle eine Aminosäure zum molekularen Vergleich:
+            </div>
+            <div class="step-tabs-bar" id="aaInspectorTabs">
+              <button class="step-tab-btn active protein-active" data-aa="l-alanin">
+                <span>🧬 L-Alanin (Chiral / Naturform)</span>
+              </button>
+              <button class="step-tab-btn" data-aa="glycin">
+                <span>⚖️ Glycin (Achirale Ausnahme!)</span>
+              </button>
+              <button class="step-tab-btn" data-aa="d-alanin">
+                <span>🪞 D-Alanin (Spiegelbild / Enantiomer)</span>
+              </button>
+              <button class="step-tab-btn" data-aa="fischer-regeln">
+                <span>📏 Fischer-Projektionsregeln</span>
+              </button>
+            </div>
+
+            <!-- Anzeigebereich des Explorers -->
+            <div id="aaInspectorDisplay">
+              <!-- Dynamisch via JavaScript gesteuert -->
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Stufe 2: Interaktiver Peptidbindungs-Simulator -->
+      <!-- Stufe 2: Interaktiver Peptidbindungs-Simulator & Geometrie -->
       <div class="card content-card">
         <div class="card-header-badge">Stufe 2 • Die Verknüpfung</div>
-        <h3>Die Peptidbindung: Kondensationsreaktion</h3>
+        <h3>Die Verknüpfung: Kondensationsreaktion zum Dipeptid</h3>
         <p>
-          Verknüpfen sich zwei Aminosäuren miteinander, reagiert die Carboxygruppe der einen Aminosäure mit der
+          Verknüpfen sich zwei Aminosäuren miteinander, reagiert die Carboxygruppe der ersten Aminosäure mit der
           Aminogruppe der zweiten unter <strong>Abspaltung eines Wassermoleküls (H₂O)</strong>.
-          Klicke auf den Button, um die Reaktion molekular durchzuführen!
+          Diesen Reaktionstyp nennt man <strong>Kondensationsreaktion</strong>. Es entsteht ein
+          <strong>Dipeptid</strong> mit einer kovalenten
+          <strong>Peptidbindung</strong>.
         </p>
 
         <div class="reaction-interactive-box">
           <div class="reaction-stage" id="peptideReactionStage">
             <!-- Vor der Reaktion: Glycin + Alanin getrennt -->
             <div class="molecule-reactant" id="reactant1">
-              <div class="mol-title">Glycin (R₁ = H)</div>
-              <div class="mol-struct">H₂N–CH₂–<span class="highlight-group cooh">COOH</span></div>
+              <div class="mol-title">Aminosäure 1: Glycin (R₁ = H)</div>
+              <div class="mol-struct">H₂N–CH₂–<span class="highlight-group cooh">C(=O)OH</span></div>
+              <div style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 0.25rem;">N-terminale Aminosäure</div>
             </div>
             <div class="reaction-plus" id="reactionPlus">+</div>
             <div class="molecule-reactant" id="reactant2">
-              <div class="mol-title">Alanin (R₂ = CH₃)</div>
-              <div class="mol-struct"><span class="highlight-group nh2">H₂N</span>–CH(CH₃)–COOH</div>
+              <div class="mol-title">Aminosäure 2: Alanin (R₂ = CH₃)</div>
+              <div class="mol-struct"><span class="highlight-group nh2">H–NH</span>–CH(CH₃)–COOH</div>
+              <div style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 0.25rem;">C-terminale Aminosäure</div>
             </div>
 
             <!-- Reaktionspfeil & H2O -->
@@ -413,8 +504,13 @@
 
             <!-- Nach der Reaktion: Dipeptid Glycylalanin -->
             <div class="molecule-product" id="reactionProduct">
-              <div class="mol-title">Dipeptid: Glycylalanin</div>
-              <div class="mol-struct">H₂N–CH₂–<span class="highlight-peptide-bond">CO—NH</span>–CH(CH₃)–COOH</div>
+              <div class="mol-title">Dipeptid: Glycylalanin (Gly-Ala)</div>
+              <div class="mol-struct">
+                <span style="color: var(--color-protein); font-weight: bold;">H₂N</span>–CH₂–<span class="highlight-peptide-bond">CO–NH</span>–CH(CH₃)–<span style="color: var(--color-danger); font-weight: bold;">COOH</span>
+              </div>
+              <div style="font-size: 0.8rem; color: var(--color-text-muted); margin-top: 0.35rem;">
+                <strong>N-Terminus</strong> (links, freies −NH₂) &nbsp;⟶&nbsp; <strong>C-Terminus</strong> (rechts, freies −COOH)
+              </div>
             </div>
           </div>
 
@@ -426,12 +522,50 @@
               🔄 Zurücksetzen
             </button>
           </div>
+        </div>
 
-          <div class="info-alert">
-            <strong>Besonderheit der Peptidgruppe (-CO-NH-):</strong>
-            Durch Mesomerie besitzt die C–N-Bindung einen <em>partiellen Doppelbindungscharakter</em> (ca. 40 %).
-            Sie ist daher bei Raumtemperatur nicht frei drehbar – alle sechs beteiligten Atome liegen planar in einer
-            Ebene!
+        <!-- Fokuskasten: Planarer Charakter & Mesomerie der Peptidbindung -->
+        <div class="focus-box protein-theme" style="margin-top: 1.5rem;">
+          <div class="focus-box-header">
+            <div class="focus-box-title">
+              <span>📐</span> Bindungsgeometrie: Planarer Charakter der Peptidbindung &amp; Mesomerie
+            </div>
+          </div>
+
+          <p>
+            Die Peptidgruppe gehört funktionell zur Stoffklasse der <strong>Carbonsäureamide</strong>.
+            Durch <strong>Mesomerie (Elektronendelokalisierung)</strong> besitzt die C−N-Bindung der Peptidgruppe
+            einen ausgeprägten <strong>partiellen Doppelbindungscharakter (ca. 40 %)</strong>:
+          </p>
+
+          <div class="mesomerism-scheme">
+            <span>–C–C(=O)–NH–C–</span>
+            <span class="meso-arrow">⟷</span>
+            <span>–C–C(–O⁻)=N⁺H–C–</span>
+          </div>
+
+          <div class="theory-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top: 1rem;">
+            <div class="card" style="padding: 1rem; background: var(--bg-primary); border: 1px solid var(--border-color);">
+              <h5 style="color: var(--color-protein); font-size: 0.95rem; margin-bottom: 0.3rem;">1. Planare Geometrie</h5>
+              <p style="font-size: 0.86rem; margin-bottom: 0;">
+                Wegen des Doppelbindungscharakters ist die <strong>C−N-Bindung bei Raumtemperatur nicht frei drehbar</strong>.
+                Alle sechs beteiligten Atome der Peptid-Einheit (C, C, O, N, H, C) liegen starr in einer <strong>planaren Ebene</strong>.
+              </p>
+            </div>
+            <div class="card" style="padding: 1rem; background: var(--bg-primary); border: 1px solid var(--border-color);">
+              <h5 style="color: var(--color-protein); font-size: 0.95rem; margin-bottom: 0.3rem;">2. Polarität &amp; H-Brücken</h5>
+              <p style="font-size: 0.86rem; margin-bottom: 0;">
+                Der Carbonyl-Sauerstoff (δ⁻) ist ein starker <strong>H-Brücken-Akzeptor</strong>, während das N−H-Wasserstoffatom (δ⁺)
+                ein starker <strong>H-Brücken-Donator</strong> ist. Dies ist das Fundament für Sekundärstrukturen (α-Helix und β-Faltblatt)!
+              </p>
+            </div>
+            <div class="card" style="padding: 1rem; background: var(--bg-primary); border: 1px solid var(--border-color);">
+              <h5 style="color: var(--color-danger); font-size: 0.95rem; margin-bottom: 0.3rem;">3. Hydrolyse (Spaltung)</h5>
+              <p style="font-size: 0.86rem; margin-bottom: 0;">
+                Die Rückreaktion der Peptidbildung ist die <strong>Hydrolyse</strong> (Spaltung unter Wasseraufnahme).
+                Im Körper spalten Verdauungsenzyme (Proteasen wie Pepsin) oder in der Küche Enzyme wie Bromelain (Ananas) kovalente Peptidbindungen hydrolytisch.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -439,9 +573,12 @@
       <!-- Stufe 3: Die vier Strukturebenen der Proteine & Denaturierung -->
       <div class="card content-card">
         <div class="card-header-badge">Stufe 3 • Vom Faden zur Raumstruktur</div>
-        <h3>Hierarchie der Proteinstruktur &amp; Wechselwirkungen</h3>
+        <h3>Hierarchie der Proteinstruktur: Vom Dipeptid zum Makromolekül</h3>
         <p>
-          Wähle eine Strukturebene aus, um die Kräfte zu untersuchen, die das Molekül in seiner Form halten:
+          Wiederholen sich Kondensationsreaktionen viele Male, entstehen <strong>Polypeptide</strong>.
+          Besteht eine Kette aus mehr als ca. 100 Aminosäuren, sprechen wir von einem
+          <strong>Makromolekül</strong> – einem <strong>Protein</strong>.
+          Wähle eine Strukturebene aus, um die Kräfte zu untersuchen, die das Makromolekül in seiner dreidimensionalen Form halten:
         </p>
 
         <div class="structure-tabs">
@@ -509,91 +646,198 @@
         <div class="hero-badge">Strang B: Polyhydroxycarbonyl-Verbindungen</div>
         <h2>Kohlenhydrate: Von der D-Glucose zum pflanzlichen Stärke-Gel</h2>
         <p class="hero-desc">
-          Im Rezept für das pflanzliche Panna Cotta verwendeten wir <em>Carrageen</em>.
-          Die Grundbausteine von Carrageenen sind Galactose und 3,6-Anhydrogalactose
-          (<a href="https://de.wikipedia.org/wiki/Carrageen" target="_blank" rel="noopener" class="wiki-link">vgl.
-            Wikipedia-Artikel Carrageen ↗</a>).
-          Zur didaktischen Vereinfachung und passend zum Bildungsplan der Kursstufe betrachten wir im Detail nun das
-          wichtigste pflanzliche Hydrokolloid: <strong>die Stärke</strong>, aufgebaut aus reiner
-          <strong>D-Glucose</strong>.
+          Im Rezept für die pflanzliche Panna Cotta verwendeten wir <em>Carrageen</em> (ein Polysaccharid aus Rotalgen).
+          Wir betrachten im Detail den grundlegenden chemischen Aufbau der
+          <strong>Monosaccharide</strong>, deren Verknüpfung zu <strong>Disacchariden</strong> sowie die
+          <strong>pflanzliche Stärke</strong> (Amylose &amp; Amylopektin) als Referenz-Hydrokolloid.
         </p>
       </div>
 
       <!-- Stufe 1: Monosaccharide & Fischer-/Haworth-Projektion -->
       <div class="card content-card">
         <div class="card-header-badge">Stufe 1 • Monomere Bausteine</div>
-        <h3>D-Glucose: Offenkettige Fischer-Form vs. Haworth-Ringform</h3>
+        <h3>Monomere: Polyhydroxycarbonyl-Verbindungen</h3>
         <p>
-          Glucose (C₆H₁₂O₆) ist eine <strong>Aldohexose</strong>: Sie besitzt eine Aldehydgruppe am C1 und fünf
-          Hydroxygruppen.
-          In wässriger Lösung liegt weniger als 0,1 % in der gestreckten Kettenform vor; über 99,9 % schließen sich
-          intramolekular zu einem stabilen Sechsring (Pyranose, Halbacetal) zusammen.
+          Kohlenhydrate besitzen die Grundformel C<sub>n</sub>(H₂O)<sub>n</sub> (historisch „Hydrate des Kohlenstoffs“).
+          Aus chemischer Sicht handelt es sich um <strong>Polyhydroxycarbonyl-Verbindungen</strong>:
+          Sie tragen neben mehreren Hydroxygruppen (−OH) genau eine funktionelle
+          <strong>Carbonylgruppe</strong> (&gt;C=O).
         </p>
 
-        <!-- Struktur-Gegenüberstellung der Darstellungsformen -->
-        <div class="struct-images-grid" style="margin: 1.25rem 0;">
-          <div class="struct-image-card">
-            <div class="card-img-title">A. Offenkettige D-Glucose (Fischer-Projektion)</div>
-            <div class="struct-img-wrapper">
-              <img src="assets/glucose_fischer_projektion.png" alt="D-Glucose in Fischer-Projektion" class="struct-img" style="max-height: 230px;">
-            </div>
-            <div class="struct-img-caption">
-              <strong>Fischer-Projektion der D-Glucose:</strong>
-              <ul>
-                <li><strong>C1 (oben):</strong> Aldehydgruppe (−CH=O) bestimmt den Charakter als <em>Aldohexose</em> (reaktives Carbonylzentrum für den Ringschluss).</li>
-                <li><strong>C2 bis C5:</strong> Vier Asymmetriezentren (Chiralitätszentren).</li>
-                <li><strong>D-Konfiguration:</strong> Die OH-Gruppe am C5 (dem am weitesten von C1 entfernten Chiralitätszentrum) steht nach <strong>rechts</strong> (D = dexter).</li>
-                <li><strong>Merkhilfe (Ta-Tü-Ta-Ta-Regel):</strong> Orientierung der OH-Gruppen an C2–C5: rechts (Ta) – links (Tü) – rechts (Ta) – rechts (Ta).</li>
-              </ul>
+        <!-- Fokuskasten: Carbonylgruppe (Aldose vs. Ketose) -->
+        <div class="focus-box carbo-theme">
+          <div class="focus-box-header">
+            <div class="focus-box-title">
+              <span>⚡</span> Funktionelle Gruppen: Die Carbonylgruppe – Aldosen vs. Ketosen
             </div>
           </div>
 
-          <div class="struct-image-card">
-            <div class="card-img-title">B. Ringform: α-D-Glucopyranose (Haworth-Projektion)</div>
-            <div class="struct-img-wrapper">
-              <img src="assets/glucose_haworth_alpha.png" alt="α-D-Glucopyranose in Haworth-Projektion" class="struct-img" style="max-height: 230px;">
-            </div>
-            <div class="struct-img-caption">
-              <strong>Haworth-Projektion (α-Anomer):</strong>
-              <ul>
-                <li><strong>Halbacetal-Ringschluss:</strong> C5-OH greift nucleophil C1 an → Sechsring (Pyranose).</li>
-                <li><strong>FLoH-Regel (Fischer links, oben Haworth):</strong> C3-OH (in Fischer links) steht im Ring nach oben; C2-OH und C4-OH (in Fischer rechts) stehen nach unten.</li>
-                <li><strong>α-D-Glucose:</strong> Die neu gebildete anomere OH-Gruppe am C1 zeigt nach <strong>unten</strong> (trans zur CH₂OH-Gruppe an C5).</li>
-                <li><strong>Bedeutung für Stärke:</strong> Ermöglicht gewinkelte α-1,4-Ketten und spiralförmige Helices (Amylose).</li>
-              </ul>
-            </div>
-          </div>
+          <p>
+            Je nach Position der <strong>Carbonylgruppe</strong> unterscheidet man zwei fundamentale Zuckerklassen.
+            Beide sind Strukturisomere mit der Summenformel C₆H₁₂O₆ (Hexosen):
+          </p>
 
-          <div class="struct-image-card">
-            <div class="card-img-title">C. Ringform: β-D-Glucopyranose (Haworth-Projektion)</div>
-            <div class="struct-img-wrapper">
-              <img src="assets/glucose_haworth_beta.png" alt="β-D-Glucopyranose in Haworth-Projektion" class="struct-img" style="max-height: 230px;">
+          <div class="keto-vs-aldo-grid">
+            <div class="sugar-type-card aldo">
+              <div class="sugar-type-badge">Aldohexose (z. B. D-Glucose)</div>
+              <h4 style="color: var(--color-carbo); margin-bottom: 0.5rem;">Endständige Aldehydgruppe (−CH=O)</h4>
+              <p style="font-size: 0.88rem; margin-bottom: 0.6rem;">
+                Die Carbonylgruppe sitzt am <strong>C1-Atom</strong>. Sie ist stark elektrophil und bildet bei der Benedict-Probe
+                durch Oxidation zur Carbonsäure ein ziegelrotes Kupfer(I)-oxid (reduzierender Zucker).
+              </p>
+              <div style="font-family: var(--font-mono); font-size: 0.95rem; background: var(--bg-card); padding: 0.5rem; border-radius: 6px; text-align: center;">
+                <span style="color: var(--color-carbo); font-weight: bold;">H–C=O</span> (C1)
+              </div>
             </div>
-            <div class="struct-img-caption">
-              <strong>Haworth-Projektion (β-Anomer):</strong>
-              <ul>
-                <li><strong>FLoH-Regel konsequent:</strong> C3-OH steht oben; C2-OH und C4-OH stehen nach unten.</li>
-                <li><strong>Äquatoriale Lage (C1):</strong> Am anomeren C1 steht die OH-Gruppe nach <strong>oben</strong> (cis zur CH₂OH-Gruppe an C5).</li>
-                <li><strong>Thermodynamische Stabilität:</strong> In wässriger Lösung liegt das Mutarotations-Gleichgewicht zu ca. 64 % bei der β-Form.</li>
-                <li><strong>Bedeutung für Cellulose:</strong> β-1,4-Bindungen führen zu gestreckten, linearen Faserbündeln.</li>
-              </ul>
+
+            <div class="sugar-type-card keto">
+              <div class="sugar-type-badge">Ketohexose (z. B. D-Fructose)</div>
+              <h4 style="color: var(--color-accent); margin-bottom: 0.5rem;">Nicht-endständige Ketogruppe (&gt;C=O)</h4>
+              <p style="font-size: 0.88rem; margin-bottom: 0.6rem;">
+                Die Carbonylgruppe sitzt am <strong>C2-Atom</strong>. Fructose (Fruchtzucker) ist der süßeste natürliche Zucker
+                und bildet zusammen mit Glucose das Disaccharid Saccharose.
+              </p>
+              <div style="font-family: var(--font-mono); font-size: 0.95rem; background: var(--bg-card); padding: 0.5rem; border-radius: 6px; text-align: center;">
+                H₂C(OH)–<span style="color: var(--color-accent); font-weight: bold;">C=O</span> (C2)
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Zusammenfassende Fachkonzepte der Monosaccharide -->
-        <div class="sugar-facts-grid" style="margin-top: 1.5rem;">
-          <div class="fact-item">
-            <strong>Chiralitätszentren:</strong> In der Fischer-Projektion besitzt D-Glucose <strong>4 asymmetrische C-Atome</strong> (C2, C3, C4, C5).
+        <!-- Fokuskasten: Chiralität & Fischer-Projektion -->
+        <div class="focus-box carbo-theme">
+          <div class="focus-box-header">
+            <div class="focus-box-title">
+              <span>📐</span> Stereochemie: Chiralitätszentren &amp; Fischer-Projektionsformeln
+            </div>
           </div>
-          <div class="fact-item">
-            <strong>D-Konfiguration &amp; Ta-Tü-Ta-Ta-Regel:</strong> Die OH-Gruppe am weitesten von C1 entfernten Chiralitätszentrum (C5) steht nach <strong>rechts</strong> (D = dexter). Orientierung der OH-Gruppen an C2–C5: rechts (Ta) – links (Tü) – rechts (Ta) – rechts (Ta).
+
+          <p>
+            In der offenkettigen Form besitzt D-Glucose an den Kohlenstoffatomen <strong>C2, C3, C4 und C5 vier Chiralitätszentren</strong>
+            (asymmetrisch substituierte C-Atome mit je vier unterschiedlichen Resten). Nach der Van-’t-Hoff-Regel (2<sup>n</sup>)
+            sind 2⁴ = 16 Stereoisomere möglich (8 D- und 8 L-Aldohexosen).
+          </p>
+
+          <div class="struct-images-grid" style="margin: 1.25rem 0;">
+            <div class="struct-image-card">
+              <div class="card-img-title">Offenkettige D-Glucose (Fischer-Projektion)</div>
+              <div class="struct-img-wrapper">
+                <img src="assets/glucose_fischer_projektion.png" alt="D-Glucose in Fischer-Projektion" class="struct-img" style="max-height: 240px;">
+              </div>
+              <div class="struct-img-caption">
+                <strong>Regeln der Fischer-Projektion nach Emil Fischer:</strong>
+                <ul>
+                  <li><strong>Senkrechte Kohlenstoffkette:</strong> Das höchstoxidierte C-Atom (Aldehydgruppe C1) steht <strong>oben</strong>.</li>
+                  <li><strong>Räumliche Konvention:</strong> Waagrechte Bindungen ragen nach vorne zum Betrachter (wie ausgebreitete Arme); senkrechte Bindungen nach hinten.</li>
+                  <li><strong>D- und L-Zuordnung:</strong> Bestimmt durch das am weitesten von C1 entfernte Chiralitätszentrum (<strong>C5</strong>):
+                    Steht die C5-OH-Gruppe nach <strong>rechts</strong>, gehört der Zucker zur <strong>D-Reihe</strong> (D = dexter, rechts).
+                  </li>
+                  <li><strong>Ta-Tü-Ta-Ta-Regel:</strong> Merkhilfe für die OH-Gruppen an C2–C5 der D-Glucose:
+                    <strong>Ta</strong> (C2 rechts) – <strong>Tü</strong> (C3 links) – <strong>Ta</strong> (C4 rechts) – <strong>Ta</strong> (C5 rechts).
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="struct-image-card">
+              <div class="card-img-title">Übersicht der 4 Chiralitätszentren</div>
+              <div style="padding: 1.25rem; font-size: 0.92rem; line-height: 1.6;">
+                <p><strong>Warum sind C2–C5 Chiralitätszentren?</strong></p>
+                <div style="background: var(--bg-primary); padding: 0.85rem; border-radius: 8px; margin-bottom: 0.75rem;">
+                  <span class="chiral-badge">C2*</span> bindet: −CHO, −OH, −H und die Kette C3–C6<br>
+                  <span class="chiral-badge">C3*</span> bindet: C1–C2-Rest, −OH (links!), −H und C4–C6<br>
+                  <span class="chiral-badge">C4*</span> bindet: C1–C3-Rest, −OH, −H und C5–C6<br>
+                  <span class="chiral-badge">C5*</span> bindet: C1–C4-Rest, −OH (D-Reihe!), −H und −CH₂OH
+                </div>
+                <div class="info-alert" style="margin: 0; font-size: 0.84rem;">
+                  <strong>Wichtig:</strong> C1 (Aldehyd) und C6 (−CH₂OH) sind <em>keine</em> Chiralitätszentren, da C1 eine Doppelbindung hat (nur 3 Bindungspartner) und C6 zwei identische Wasserstoffatome trägt.
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="fact-item">
-            <strong>FLoH-Regel (Fischer links, oben Haworth):</strong> Brücke zwischen Kette und Ring: Substituenten, die in der Fischer-Projektion nach <strong>links</strong> zeigen (z. B. C3-OH), stehen in der Haworth-Projektion nach <strong>oben</strong>. Zeigen sie in Fischer nach <strong>rechts</strong> (C2-OH, C4-OH), stehen sie in Haworth nach <strong>unten</strong>.
+        </div>
+
+        <!-- Fokuskasten: Intramolekularer Halbacetal-Ringschluss & Haworth -->
+        <div class="focus-box carbo-theme">
+          <div class="focus-box-header">
+            <div class="focus-box-title">
+              <span>🔄</span> Reaktionsmechanismus: Intramolekulares Halbacetal &amp; Haworth-Projektion
+            </div>
           </div>
-          <div class="fact-item">
-            <strong>Halbacetal-Ringschluss &amp; anomeres C-Atom:</strong> Der intramolekulare Angriff der C5-OH-Gruppe auf das Carbonyl-C1 bildet ein neues Chiralitätszentrum (C1). Steht die Halbacetal-OH-Gruppe unten (trans zu CH₂OH), spricht man von <strong>α-D-Glucose</strong> (Stärke); steht sie oben (cis), von <strong>β-D-Glucose</strong> (Cellulose).
+
+          <p>
+            In wässriger Lösung liegt weniger als 0,1 % der D-Glucose offenkettig vor.
+            Über 99,9 % schließen sich durch einen nucleophilen Angriff der <strong>C5-OH-Gruppe auf das Carbonyl-C1</strong>
+            zu einem stabilen Sechsring (<strong>Halbacetal / Glucopyranose</strong>) zusammen.
+          </p>
+
+          <!-- Interaktiver Ringschluss-Schritt-Explorer -->
+          <div class="chem-step-explorer">
+            <div style="margin-bottom: 0.85rem; font-weight: 700; color: var(--color-carbo); font-size: 0.95rem;">
+              🔬 Schritt-für-Schritt-Ringschluss: Vom offenkettigen Aldehyd zum Haworth-Halbacetal:
+            </div>
+
+            <div class="step-tabs-bar" id="haworthStepTabs">
+              <button class="step-tab-btn active carbo-active" data-step="1">
+                <span>1️⃣ Schritt 1: Carbonylzentrum &amp; C5-OH</span>
+              </button>
+              <button class="step-tab-btn" data-step="2">
+                <span>2️⃣ Schritt 2: Nucleophiler Ringschluss (Halbacetal)</span>
+              </button>
+              <button class="step-tab-btn" data-step="3">
+                <span>3️⃣ Schritt 3: Haworth-Projektion (α- vs. β-Anomer)</span>
+              </button>
+            </div>
+
+            <div id="haworthStepDisplay">
+              <!-- Dynamisch via JavaScript gesteuert -->
+            </div>
+          </div>
+
+          <!-- FLoH-Regel Box -->
+          <div class="floh-rule-box">
+            <div class="floh-icon">🪰</div>
+            <div class="floh-content">
+              <h4>Die FLoH-Regel: Brücke von Fischer zu Haworth</h4>
+              <p>
+                <strong>F</strong>ischer <strong>L</strong>inks = <strong>o</strong>ben <strong>H</strong>aworth!<br>
+                Substituenten, die in der Fischer-Projektion nach <strong>links</strong> zeigen (z. B. die OH-Gruppe an <strong>C3</strong>),
+                stehen in der Haworth-Projektion nach <strong>oben</strong>.<br>
+                Substituenten, die in Fischer nach <strong>rechts</strong> zeigen (C2-OH und C4-OH), stehen in Haworth nach <strong>unten</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Struktur-Gegenüberstellung alpha vs beta -->
+          <div class="struct-images-grid" style="margin-top: 1.5rem;">
+            <div class="struct-image-card">
+              <div class="card-img-title">A. α-D-Glucopyranose (Haworth)</div>
+              <div class="struct-img-wrapper">
+                <img src="assets/glucose_haworth_alpha.png" alt="α-D-Glucopyranose in Haworth-Projektion" class="struct-img" style="max-height: 220px;">
+              </div>
+              <div class="struct-img-caption">
+                <strong>α-Anomer:</strong>
+                <ul>
+                  <li>Die neue anomere Halbacetal-OH-Gruppe am C1 zeigt nach <strong>unten</strong> (trans zur C6-CH₂OH-Gruppe).</li>
+                  <li><strong>Bedeutung:</strong> Baustein von <strong>Maltose</strong> und <strong>Stärke (Amylose/Amylopektin)</strong>; führt zu gewinkelten, helikalen Polymerketten.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="struct-image-card">
+              <div class="card-img-title">B. β-D-Glucopyranose (Haworth)</div>
+              <div class="struct-img-wrapper">
+                <img src="assets/glucose_haworth_beta.png" alt="β-D-Glucopyranose in Haworth-Projektion" class="struct-img" style="max-height: 220px;">
+              </div>
+              <div class="struct-img-caption">
+                <strong>β-Anomer:</strong>
+                <ul>
+                  <li>Die anomere OH-Gruppe am C1 zeigt nach <strong>oben</strong> (cis zur C6-CH₂OH-Gruppe).</li>
+                  <li><strong>Thermodynamisch stabiler:</strong> In wässriger Lösung liegt das Mutarotationsgleichgewicht zu ca. 64 % bei der β-Form (äquatoriale Anordnung aller OH-Gruppen).</li>
+                  <li><strong>Bedeutung:</strong> Baustein von <strong>Cellulose</strong>; führt zu linearen, starren Faserbündeln.</li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -601,61 +845,68 @@
       <!-- Stufe 2: Die glykosidische Bindung -->
       <div class="card content-card">
         <div class="card-header-badge">Stufe 2 • Die Verknüpfung</div>
-        <h3>Die glykosidische Bindung: Kondensation zweier Monosaccharide</h3>
+        <h3>Die Verknüpfung: Kondensationsreaktion zum Disaccharid</h3>
         <p>
-          Reagiert die anomere Halbacetal-OH-Gruppe eines Glucose-Moleküls mit einer alkoholischen OH-Gruppe eines
-          zweiten Zuckermoleküls unter <strong>Abspaltung von H₂O</strong>, entsteht ein Vollacetal – eine
+          Reagiert die anomere Halbacetal-OH-Gruppe eines Zuckermoleküls mit einer Hydroxygruppe eines zweiten
+          Zuckermoleküls unter <strong>Abspaltung von Wasser (H₂O)</strong>, entsteht ein Vollacetal – eine
           <strong>glykosidische Bindung</strong>.
+          Das Produkt ist ein <strong>Disaccharid</strong>.
         </p>
 
-        <!-- Struktur-Abbildung der glykosidischen Bindung -->
+        <!-- Reaktionsschema Saccharose -->
         <div class="struct-image-card" style="margin: 1.25rem 0;">
-          <div class="card-img-title">Reaktionsschema: Bildung der glykosidischen Bindung (Kondensation am Beispiel Saccharose)</div>
+          <div class="card-img-title">Kondensationsreaktion zweier Monosaccharide am Beispiel Saccharose</div>
           <div class="struct-img-wrapper">
-            <img src="assets/glycosidische_bindung_saccharose.png" alt="Kondensation von Glucose und Fructose zu Saccharose unter Ausbildung einer glykosidischen Bindung" class="struct-img" style="max-height: 400px;">
+            <img src="assets/glycosidische_bindung_saccharose.png" alt="Kondensation von Glucose und Fructose zu Saccharose unter Ausbildung einer glykosidischen Bindung" class="struct-img" style="max-height: 380px;">
           </div>
           <div class="struct-img-caption">
             <strong>Erläuterung des Reaktionsschemas:</strong>
             <ul>
-              <li><strong>Monomere Edukte:</strong> Links α-D-Glucose (Sechsring / Pyranose mit anomerer C1-OH-Gruppe in Rot), rechts β-D-Fructose (Fünfring / Furanose mit anomerer C2-OH-Gruppe in Rot).</li>
-              <li><strong>Kondensationsreaktion:</strong> Unter Abspaltung eines Wassermoleküls (H₂O) reagieren die beiden anomeren Hydroxygruppen miteinander.</li>
-              <li><strong>Glykosidische Bindung (Glycosidic Bond):</strong> Es entsteht eine kovalente Sauerstoffbrücke (Vollacetal). Bei Saccharose handelt es sich um eine <strong>α-1,β-2-glykosidische Bindung</strong>.</li>
-              <li><strong>Übertrag auf die Stärke-Synthese:</strong> In Amylose und Amylopektin erfolgt prinzipiell dieselbe Kondensationsreaktion, jedoch zwischen zwei Glucose-Molekülen: Das anomere C1-OH reagiert mit der alkoholischen C4-OH-Gruppe des Folgemonomers zu einer <strong>α-1,4-glykosidischen Bindung</strong>.</li>
+              <li><strong>Edukte:</strong> Links α-D-Glucose (Pyranose-Sechsring mit anomerer C1-OH) und rechts β-D-Fructose (Furanose-Fünfring mit anomerer C2-OH).</li>
+              <li><strong>Kondensation (− H₂O):</strong> Unter Austritt von Wasser verbinden sich die beiden Moleküle über eine kovalente Sauerstoffbrücke.</li>
+              <li><strong>Besonderheit Saccharose:</strong> Es entsteht eine <strong>α-1,β-2-glykosidische Bindung</strong>. Da <em>beide</em> anomeren Zentren an der Bindung beteiligt sind, besitzt Saccharose keine freie Halbacetal-Gruppe mehr – sie ist ein <strong>nicht-reduzierender Zucker</strong> (Benedict-Probe negativ!).</li>
             </ul>
           </div>
         </div>
 
-        <div class="glycosidic-interactive-box">
-          <div class="reaction-stage" id="glycosidicReactionStage">
-            <div class="molecule-reactant" id="glycoReactant1">
-              <div class="mol-title">α-D-Glucose (Monomer 1)</div>
-              <div class="mol-struct">C1-anomere <span class="highlight-group oh">−OH</span> (unten)</div>
-            </div>
-            <div class="reaction-plus">+</div>
-            <div class="molecule-reactant" id="glycoReactant2">
-              <div class="mol-title">D-Glucose (Monomer 2)</div>
-              <div class="mol-struct">C4-alkoholische <span class="highlight-group oh">HO−</span></div>
-            </div>
-            <div class="reaction-arrow-wrap">
-              <span class="arrow-symbol">⇄</span>
-              <span class="arrow-cond">− H₂O (Kondensation)</span>
-            </div>
-            <div class="molecule-product">
-              <div class="mol-title">Disaccharid: Maltose</div>
-              <div class="mol-struct"><span class="highlight-glycosidic-bond">α-1,4-glykosidische Bindung</span></div>
+        <!-- Disaccharide im Vergleich -->
+        <div class="focus-box carbo-theme">
+          <div class="focus-box-header">
+            <div class="focus-box-title">
+              <span>🍬</span> Wichtige Disaccharide: Maltose, Saccharose &amp; Lactose
             </div>
           </div>
 
-          <div class="info-alert">
-            <strong>Wichtige Disaccharide im Überblick:</strong>
-            <ul>
-              <li><strong>Maltose (Malzzucker):</strong> α-D-Glucose + D-Glucose über α-1,4-glykosidische Bindung
-                (zentraler Baustein und Spaltprodukt der Stärke).</li>
-              <li><strong>Saccharose (Haushaltszucker):</strong> α-D-Glucose + β-D-Fructose über α-1,β-2-glykosidische
-                Bindung (beide anomeren C-Atome sind miteinander verknüpft; wichtigstes Transportdisaccharid in Pflanzen).</li>
-              <li><strong>Lactose (Milchzucker):</strong> β-D-Galactose + D-Glucose über β-1,4-glykosidische Bindung
-                (charakteristisches Disaccharid in der Milch).</li>
-            </ul>
+          <div class="theory-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+            <div class="card" style="padding: 1.1rem; background: var(--bg-secondary); border: 1px solid var(--border-color);">
+              <h5 style="color: var(--color-carbo); font-size: 1rem; margin-bottom: 0.4rem;">1. Maltose (Malzzucker)</h5>
+              <div style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">α-D-Glucose + D-Glucose (α-1,4-Bindung)</div>
+              <p style="font-size: 0.88rem; margin-bottom: 0;">
+                Zentrales Spaltprodukt der Stärke. Das anomere C1 des zweiten Rings bleibt als freies Halbacetal erhalten → <strong>reduzierender Zucker</strong> (Benedict-Probe positiv!).
+              </p>
+            </div>
+
+            <div class="card" style="padding: 1.1rem; background: var(--bg-secondary); border: 1px solid var(--border-color);">
+              <h5 style="color: var(--color-accent); font-size: 1rem; margin-bottom: 0.4rem;">2. Saccharose (Haushaltszucker)</h5>
+              <div style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">α-D-Glucose + β-D-Fructose (α-1,β-2-Bindung)</div>
+              <p style="font-size: 0.88rem; margin-bottom: 0;">
+                Wichtigstes Transportdisaccharid der Pflanzen. Beide anomeren C-Atome sind miteinander verknüpft → <strong>nicht-reduzierender Zucker</strong>.
+              </p>
+            </div>
+
+            <div class="card" style="padding: 1.1rem; background: var(--bg-secondary); border: 1px solid var(--border-color);">
+              <h5 style="color: var(--color-primary); font-size: 1rem; margin-bottom: 0.4rem;">3. Lactose (Milchzucker)</h5>
+              <div style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">β-D-Galactose + D-Glucose (β-1,4-Bindung)</div>
+              <p style="font-size: 0.88rem; margin-bottom: 0;">
+                Charakteristischer Milchzucker. Wird im Dünndarm durch das Enzym Lactase in Galactose und Glucose gespalten (Laktoseintoleranz bei Enzymmangel).
+              </p>
+            </div>
+          </div>
+
+          <div class="info-alert" style="margin-top: 1rem;">
+            <strong>Hydrolyse der Disaccharide:</strong>
+            Die Umkehrung der Kondensation ist die säurekatalysierte oder enzymatische <strong>Hydrolyse</strong> unter Verbrauch eines Wassermoleküls.
+            So entsteht beim Kochen von Haushaltszucker mit etwas Zitronensäure flüssiger <em>Invertzucker</em> (Gemisch aus freier Glucose und Fructose).
           </div>
         </div>
       </div>
@@ -663,10 +914,11 @@
       <!-- Stufe 3: Polysaccharide – Die Bestandteile der Stärke -->
       <div class="card content-card">
         <div class="card-header-badge">Stufe 3 • Pflanzliche Hydrokolloide</div>
-        <h3>Polysaccharide: Amylose vs. Amylopektin</h3>
+        <h3>Vom Disaccharid zum Makromolekül: Stärke (Amylose &amp; Amylopektin)</h3>
         <p>
-          Pflanzliche Stärke besteht aus zwei Makromolekül-Typen mit völlig unterschiedlicher Verknüpfung und
-          Raumstruktur:
+          Verknüpfen sich hunderte bis zehntausende Monosaccharide über glykosidische Bindungen, entstehen
+          <strong>Makromoleküle</strong> (Polysaccharide).
+          Pflanzliche Stärke besteht aus zwei grundlegend verschiedenen Makromolekül-Typen:
         </p>
 
         <div class="polysaccharide-compare-grid">
@@ -679,13 +931,9 @@
             </div>
 
             <ul>
-              <li><strong>Verknüpfung:</strong> Rein <strong>α-1,4-glykosidisch</strong> unverzweigt (ca. 100 bis 4.500
-                Glucose-Einheiten).</li>
-              <li><strong>Raumstruktur:</strong> Durch die abgewinkelte α-1,4-Bindung rollt sich die Kette zu einer
-                <strong>linksgängigen Helix</strong> (Schraube) auf.
-              </li>
-              <li><strong>Gel-Bildung:</strong> Beim Abkühlen lagern sich lineare Ketten über Wasserstoffbrücken
-                parallel an (Retrogradation) und bilden feste Gele.</li>
+              <li><strong>Verknüpfung:</strong> Rein <strong>α-1,4-glykosidisch</strong> unverzweigt (ca. 100 bis 4.500 Glucose-Einheiten).</li>
+              <li><strong>Raumstruktur:</strong> Durch die abgewinkelte α-1,4-Bindung rollt sich die Kette zu einer <strong>linksgängigen Helix</strong> (Schraube mit 6 Glucose-Resten pro Windung) auf. In ihren Hohlraum lagert sich Iod bei der Stärkeprobe tiefblau ein.</li>
+              <li><strong>Gel-Bildung:</strong> Beim Abkühlen lagern sich lineare Ketten über <strong>Wasserstoffbrückenbindungen</strong> parallel an (Retrogradation) und bilden feste, elastische Gele.</li>
             </ul>
           </div>
 
@@ -698,14 +946,21 @@
             </div>
 
             <ul>
-              <li><strong>Verknüpfung:</strong> Hauptkette <strong>α-1,4-glykosidisch</strong>, zusätzlich alle 24–30
-                Monomere eine <strong>α-1,6-glykosidische Verzweigung</strong> (über die C6-Hydroxymethylgruppe).</li>
-              <li><strong>Raumstruktur:</strong> Riesiges, baumartig verzweigtes Riesenmolekül (bis zu 100.000
-                Glucose-Einheiten, eines der größten Naturstoffmoleküle überhaupt!).</li>
-              <li><strong>Gel-Eigenschaft:</strong> Verhindert durch die sperrige Verzweigung ein zu starkes Verklumpen
-                und sorgt für zähflüssigen, stabilen Kleister.</li>
+              <li><strong>Verknüpfung:</strong> Hauptkette <strong>α-1,4-glykosidisch</strong>, zusätzlich etwa alle 24–30 Monomere eine <strong>α-1,6-glykosidische Verzweigung</strong> über die C6-Hydroxymethylgruppe (−CH₂OH).</li>
+              <li><strong>Raumstruktur:</strong> Baumartig verzweigtes Riesenmolekül (bis zu 100.000 Glucose-Einheiten – eines der größten Moleküle der Natur!).</li>
+              <li><strong>Gel-Eigenschaft:</strong> Die sperrigen Verzweigungen verhindern ein paralleles Zusammenlagern; Amylopektin quillt stark auf und bildet zähflüssigen, stabilen Kleister.</li>
             </ul>
           </div>
+        </div>
+
+        <div class="info-callout" style="margin-top: 1.5rem;">
+          <h4>Didaktischer Rückbezug: Panna Cotta mit Carrageen</h4>
+          <p>
+            Im Küchenlabor verwendeten wir pflanzliches <em>Carrageen</em>. Wie Stärke ist Carrageen ein Polysaccharid,
+            trägt jedoch zusätzlich geladene Sulfatgruppen (−OSO₃⁻).
+            Beim Abkühlen bilden die Ketten Doppelhelices aus, die über Wasserstoffbrücken und Kationenbrücken
+            ein elastisches 3D-Netzwerk aufspannen – genau wie die Amylose in der Stärke oder die Kollagenfragmente in der Gelatine!
+          </p>
         </div>
       </div>
     </section>
@@ -736,34 +991,48 @@
           <tbody>
             <tr>
               <td><strong>Monomere Bausteine</strong></td>
-              <td>20 verschiedene 2-Aminosäuren (polare, unpolare, saure, basische Reste)</td>
-              <td>Monosaccharide (hauptsächlich D-Glucose-Einheiten mit identischen OH-Gruppen)</td>
+              <td>20 verschiedene <strong>2-Aminosäuren</strong> (α-Aminosäuren) mit funktionellen Seitenketten (Rest R)</td>
+              <td><strong>Monosaccharide</strong> (vor allem D-Glucose als Aldohexose; D-Fructose als Ketohexose)</td>
             </tr>
             <tr>
-              <td><strong>Chemische Hauptbindung</strong></td>
-              <td><strong>Peptidbindung (-CO-NH-)</strong><br>Planarer Carbonsäureamid-Charakter</td>
-              <td><strong>Glykosidische Bindung (-O-)</strong><br>Acetal-Bindung zwischen Ringkohlenstoffen</td>
+              <td><strong>Funktionelle Gruppen des Monomers</strong></td>
+              <td>Basische <strong>Aminogruppe (−NH₂)</strong> und saure <strong>Carboxygruppe (−COOH)</strong> → Zwitterion am isoelektrischen Punkt (IE)</td>
+              <td>Elektrophile <strong>Carbonylgruppe (&gt;C=O)</strong> (Aldehyd- bzw. Ketogruppe) und mehrere Hydroxygruppen (−OH)</td>
             </tr>
             <tr>
-              <td><strong>Verknüpfungs-Reaktion</strong></td>
-              <td>Kondensationsreaktion (Wasserabspaltung) zwischen -COOH und -NH₂</td>
-              <td>Kondensationsreaktion (Wasserabspaltung) zwischen zwei -OH-Gruppen</td>
+              <td><strong>Chiralität &amp; Asymmetrie</strong></td>
+              <td><strong>1 Chiralitätszentrum</strong> am zentralen C-Atom (4 unterschiedliche Substituenten).<br><em>Ausnahme:</em> Glycin (R = H) ist achiral!</td>
+              <td><strong>4 Chiralitätszentren</strong> (C2–C5 in Fischer-Form). Beim Ringschluss entsteht am C1 ein <strong>5. Zentrum (anomeres C-Atom)</strong>.</td>
             </tr>
             <tr>
-              <td><strong>Räumliche Struktur</strong></td>
-              <td>Komplexe 3D-Faltung: Kollagen-Tripelhelices, α-Helices, β-Faltblätter, globuläre Knäuel</td>
-              <td>Regelmäßige Helices (Amylose) oder stark baumartige Verzweigungen (Amylopektin)</td>
+              <td><strong>Projektionsformeln</strong></td>
+              <td><strong>Fischer-Projektionsformel:</strong> −COOH oben, R unten. Bei proteinogenen <strong>L-Aminosäuren</strong> steht die Aminogruppe links.</td>
+              <td><strong>Fischer-Projektion</strong> (Ta-Tü-Ta-Ta, D-Reihe an C5) und <strong>Haworth-Projektion</strong> (Halbacetal-Sechsring mit FLoH-Regel).</td>
+            </tr>
+            <tr>
+              <td><strong>Verknüpfungsreaktion (Kondensation)</strong></td>
+              <td>Carboxygruppe reagiert mit Aminogruppe unter <strong>Abspaltung von H₂O</strong> → Carbonsäureamid</td>
+              <td>Anomere Halbacetal-OH reagiert mit alkoholischer OH unter <strong>Abspaltung von H₂O</strong> → Vollacetal</td>
+            </tr>
+            <tr>
+              <td><strong>Dimer (Zweistufige Verknüpfung)</strong></td>
+              <td><strong>Dipeptid</strong> (z. B. Glycylalanin) mit kovalenter <strong>Peptidbindung (−CO−NH−)</strong>; planare Geometrie durch Mesomerie</td>
+              <td><strong>Disaccharid</strong> (z. B. Maltose [α-1,4] oder Saccharose [α-1,β-2]) mit kovalenter <strong>glykosidischer Bindung</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Entsprechende Makromoleküle</strong></td>
+              <td><strong>Polypeptide &amp; Proteine</strong> (z. B. Kollagen/Gelatine): Primär-, Sekundär- (α-Helix/β-Faltblatt) und Tertiärstruktur</td>
+              <td><strong>Polysaccharide</strong> (z. B. Stärke mit helikaler Amylose und verzweigtem Amylopektin; Cellulose; Carrageen)</td>
             </tr>
             <tr>
               <td><strong>Strukturstabilisierende Kräfte</strong></td>
-              <td>Wasserstoffbrücken, Ionenbindungen (Salzbrücken), Disulfidbrücken, London-Wechselwirkungen</td>
-              <td>Fast ausschließlich dichte Netzwerke aus <strong>Wasserstoffbrückenbindungen</strong> zwischen
-                OH-Gruppen</td>
+              <td>Wasserstoffbrücken, Ionenbindungen (Salzbrücken), Disulfidbrücken, London-Dispersionskräfte</td>
+              <td>Dichte Netzwerke aus <strong>Wasserstoffbrückenbindungen</strong> zwischen Hydroxygruppen und Wassermolekülen</td>
             </tr>
             <tr>
               <td><strong>Gemeinsamer Gelbildungs-Mechanismus</strong></td>
-              <td>Polypeptidstränge verknäulen beim Abkühlen zu einem weitmaschigen dreidimensionalen Netzwerk und immobilisieren Wassermoleküle über Wasserstoffbrücken.</td>
-              <td>Polysaccharidketten lagern sich netzartig aneinander an und schließen freie Wassermoleküle ebenfalls über dichte Wasserstoffbrücken ein.</td>
+              <td>Polypeptidstränge bilden über Tripelhelix-Knoten (Junction Zones) ein elastisches 3D-Netzwerk mit dichter Hydrathülle.</td>
+              <td>Polysaccharidhelices lagern sich über Wasserstoffbrücken zu Maschen zusammen und schließen freies Wasser immobilisierend ein.</td>
             </tr>
           </tbody>
         </table>
@@ -804,9 +1073,9 @@
     <section id="modul-diagnose" class="module-section">
       <div class="module-hero">
         <div class="hero-badge">Diagnose, Kompetenzraster &amp; Klausurvorbereitung</div>
-        <h2>Lernstandssicherung: Bildungsplan 2016 Basisfach (3.3.3 Naturstoffe)</h2>
+        <h2>Lernstandssicherung &amp; Wissensüberprüfung: Naturstoffe</h2>
         <p class="hero-desc">
-          Überprüfe dein Wissen anhand von offiziellen Bildungsplan-Operatoren
+          Überprüfe dein Wissen anhand typischer Klausur- und Abitur-Operatoren
           (<em>nennen</em>, <em>beschreiben</em>, <em>erklären</em>, <em>begründen</em>, <em>beurteilen</em>)
           über alle drei Anforderungsbereiche (AFB I bis III).
           Deine Antworten werden im Browser gespeichert und können als Portfolio ausgedruckt werden!
@@ -990,7 +1259,7 @@
       <!-- TEIL 2: Klausur-Transferaufgaben (Offene Aufgaben mit Erwartungshorizont) -->
       <div class="card content-card">
         <div class="card-header-badge">Teil 2 • Klausur-Transfer &amp; Problemlösung</div>
-        <h3>Offene Transferaufgaben nach Bildungsplan BW (15 BE)</h3>
+        <h3>Offene Transferaufgaben (15 BE)</h3>
         <p class="subnote">
           Bearbeite die Aufgaben schriftlich in den Feldern. Deine Antworten werden automatisch im Browser
           gespeichert. Anschließend kannst du den offiziellen Erwartungshorizont einblenden und dich selbst bewerten.
@@ -1128,8 +1397,8 @@
         <div class="competence-grid">
           <div class="comp-row" data-cid="c1">
             <div class="comp-text">
-              <strong>BP 3.3.3 (3):</strong> Ich kann die Molekülstruktur von Monosacchariden und Aminosäuren erklären
-              (Chiralität, Fischer- und Haworth-Projektion, funktionelle Gruppen).
+              <strong>Molekülstruktur &amp; Stereochemie:</strong> Ich kann die Molekülstruktur von Monosacchariden und Aminosäuren erklären
+              (Chiralität, Fischer-Projektionsformeln und Haworth-Projektionsformeln, Carbonylgruppe und Aminogruppe).
             </div>
             <div class="comp-eval-btns">
               <button class="comp-btn btn-green" data-val="green" title="Sicher verstanden">🟢</button>
@@ -1140,8 +1409,8 @@
 
           <div class="comp-row" data-cid="c2">
             <div class="comp-text">
-              <strong>BP 3.3.3 (4):</strong> Ich kann die Verknüpfung von Monomeren zu einem Disaccharid (glykosidische
-              Bindung) bzw. einem Dipeptid (Peptidbindung) und den entsprechenden Makromolekülen erklären.
+              <strong>Verknüpfung zu Makromolekülen:</strong> Ich kann die Verknüpfung von Monomeren zu einem Disaccharid beziehungsweise
+              einem Dipeptid sowie zu den entsprechenden Makromolekülen erklären.
             </div>
             <div class="comp-eval-btns">
               <button class="comp-btn btn-green" data-val="green" title="Sicher verstanden">🟢</button>

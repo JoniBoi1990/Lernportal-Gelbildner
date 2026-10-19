@@ -27,8 +27,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
   initStudentMeta();
   initSolGelSimulator();
+  initAminoAcidInspector();
   initPeptideBondInteractive();
   initProteinStructureTabs();
+  initHaworthStepExplorer();
   initQuiz();
   initTransferTasks();
   initCompetenceGrid();
@@ -916,7 +918,314 @@ function initProteinStructureTabs() {
 }
 
 // ==========================================================================
-// 9. Diagnose-Quiz & Bildungsplan-Auswertung (10 BE)
+// 8a. Interaktiver Aminosäure- & Chiralitäts-Inspector
+// ==========================================================================
+
+const AMINO_ACID_INSPECTOR_DATA = {
+  'l-alanin': {
+    title: 'L-Alanin (proteinogene 2-Aminosäure • Chiralitätszentrum)',
+    badges: '<span class="chem-chip chip-protein">Chiralitätszentrum: C*</span> <span class="chem-chip chip-general">L-Konfiguration</span> <span class="chem-chip chip-protein">Proteinogen</span>',
+    svg: `
+      <svg class="chem-svg" viewBox="0 0 320 220" width="100%" height="220">
+        <!-- Fischer-Kreuz -->
+        <line x1="160" y1="45" x2="160" y2="175" stroke="var(--color-text)" stroke-width="2.5" />
+        <line x1="85" y1="110" x2="235" y2="110" stroke="var(--color-text)" stroke-width="2.5" />
+
+        <!-- C1 oben: Carboxygruppe -->
+        <rect x="125" y="15" width="70" height="30" rx="6" fill="rgba(220, 38, 38, 0.12)" stroke="var(--color-danger)" stroke-width="1.5" />
+        <text x="160" y="36" class="svg-chem-atom" fill="var(--color-danger)" text-anchor="middle" font-weight="bold">COOH</text>
+        <text x="205" y="36" font-size="11" fill="var(--color-text-muted)">C1</text>
+
+        <!-- C2 Zentrum: C-alpha (Chiralitätszentrum) -->
+        <circle cx="160" cy="110" r="16" fill="rgba(245, 158, 11, 0.2)" stroke="#f59e0b" stroke-width="2" />
+        <text x="160" y="115" class="svg-chem-atom" fill="var(--color-text)" text-anchor="middle" font-weight="bold">C</text>
+        <text x="172" y="103" font-size="14" fill="#f59e0b" font-weight="bold">*</text>
+
+        <!-- Links: Aminogruppe (L-Reihe!) -->
+        <rect x="40" y="95" width="60" height="30" rx="6" fill="rgba(2, 132, 199, 0.15)" stroke="var(--color-protein)" stroke-width="2" />
+        <text x="70" y="116" class="svg-chem-atom" fill="var(--color-protein)" text-anchor="middle" font-weight="bold">H₂N</text>
+        <text x="70" y="142" font-size="11" fill="var(--color-protein)" text-anchor="middle" font-weight="bold">Links = L</text>
+
+        <!-- Rechts: Wasserstoffatom -->
+        <text x="250" y="116" class="svg-chem-atom" fill="var(--color-text-muted)" text-anchor="middle">H</text>
+
+        <!-- Unten: Rest R = CH3 -->
+        <rect x="135" y="175" width="50" height="30" rx="6" fill="rgba(217, 119, 6, 0.12)" stroke="var(--color-accent)" stroke-width="1.5" />
+        <text x="160" y="196" class="svg-chem-atom" fill="var(--color-accent)" text-anchor="middle" font-weight="bold">CH₃</text>
+        <text x="160" y="215" font-size="10" fill="var(--color-text-muted)" text-anchor="middle">Rest R (Methyl)</text>
+      </svg>
+    `,
+    details: `
+      <ul class="aa-details-list">
+        <li><strong>Vier verschiedene Substituenten am zentralen C-Atom:</strong> 1. Carboxygruppe (−COOH), 2. Aminogruppe (−NH₂), 3. Methylgruppe (−CH₃ als Rest R) und 4. Wasserstoffatom (−H).</li>
+        <li><strong>Chiralität (Asymmetrie):</strong> Weil alle 4 Gruppen verschieden sind, existiert keine interne Spiegelebene. Bild und Spiegelbild verhalten sich wie linke und rechte Hand (<strong>Enantiomere</strong>).</li>
+        <li><strong>Fischer-Konvention:</strong> In der Fischer-Projektion steht die Aminogruppe (−NH₂) auf der <strong>linken Seite</strong> → <strong>L-Konfiguration</strong>. Alle 20 proteinogenen Aminosäuren in der belebten Natur gehören zur L-Reihe!</li>
+      </ul>
+    `
+  },
+  'glycin': {
+    title: 'Glycin (2-Aminoessigsäure • Achirale Ausnahme!)',
+    badges: '<span class="chem-chip chip-general">Rest R = H</span> <span class="chem-chip chip-protein">Achirales Molekül</span> <span class="chem-chip chip-general">Spiegelebene vorhanden</span>',
+    svg: `
+      <svg class="chem-svg" viewBox="0 0 320 220" width="100%" height="220">
+        <!-- Fischer-Kreuz -->
+        <line x1="160" y1="45" x2="160" y2="175" stroke="var(--color-text)" stroke-width="2.5" />
+        <line x1="85" y1="110" x2="235" y2="110" stroke="var(--color-text)" stroke-width="2.5" />
+
+        <!-- C1 oben: Carboxygruppe -->
+        <rect x="125" y="15" width="70" height="30" rx="6" fill="rgba(220, 38, 38, 0.12)" stroke="var(--color-danger)" stroke-width="1.5" />
+        <text x="160" y="36" class="svg-chem-atom" fill="var(--color-danger)" text-anchor="middle" font-weight="bold">COOH</text>
+
+        <!-- C2 Zentrum: C-alpha (ACHIRAL! Kein Stern!) -->
+        <circle cx="160" cy="110" r="16" fill="var(--bg-secondary)" stroke="var(--color-text-dim)" stroke-width="2" />
+        <text x="160" y="115" class="svg-chem-atom" fill="var(--color-text)" text-anchor="middle" font-weight="bold">C</text>
+
+        <!-- Links: Aminogruppe -->
+        <rect x="40" y="95" width="60" height="30" rx="6" fill="rgba(2, 132, 199, 0.15)" stroke="var(--color-protein)" stroke-width="1.5" />
+        <text x="70" y="116" class="svg-chem-atom" fill="var(--color-protein)" text-anchor="middle" font-weight="bold">H₂N</text>
+
+        <!-- Rechts: 1. H-Atom -->
+        <circle cx="250" cy="110" r="14" fill="rgba(22, 163, 74, 0.15)" stroke="var(--color-carbo)" stroke-width="1.5" />
+        <text x="250" y="116" class="svg-chem-atom" fill="var(--color-carbo)" text-anchor="middle" font-weight="bold">H</text>
+
+        <!-- Unten: 2. H-Atom (Rest R = H!) -->
+        <circle cx="160" cy="190" r="14" fill="rgba(22, 163, 74, 0.15)" stroke="var(--color-carbo)" stroke-width="1.5" />
+        <text x="160" y="196" class="svg-chem-atom" fill="var(--color-carbo)" text-anchor="middle" font-weight="bold">H</text>
+        <text x="160" y="215" font-size="10" fill="var(--color-carbo)" text-anchor="middle" font-weight="bold">Rest R = H</text>
+      </svg>
+    `,
+    details: `
+      <ul class="aa-details-list">
+        <li><strong>Warum ist Glycin achiral?</strong> Der Rest R ist ein einfaches Wasserstoffatom (−H). Am zentralen C-Atom befinden sich somit <strong>zwei identische H-Atome</strong> (rechts und unten grün markiert).</li>
+        <li><strong>Symmetrie statt Chiralität:</strong> Durch die zwei gleichen Bindungspartner besitzt Glycin eine Spiegelebene. Bild und Spiegelbild sind durch Drehung im Raum <strong>deckungsgleich</strong>.</li>
+        <li><strong>Besonderheit in Proteinen:</strong> Glycin ist die <strong>einzige achirale Aminosäure</strong> unter allen 20 proteinogenen Aminosäuren! In Gelatine / Kollagen ist jede 3. Aminosäure Glycin, was der Kette enorme Beweglichkeit verleiht.</li>
+      </ul>
+    `
+  },
+  'd-alanin': {
+    title: 'D-Alanin (Spiegelbild / Enantiomer zu L-Alanin)',
+    badges: '<span class="chem-chip chip-general">D-Konfiguration (Rechts)</span> <span class="chem-chip chip-protein">Spiegelbild-Isomer</span> <span class="chem-chip chip-general">Nicht-proteinogen</span>',
+    svg: `
+      <svg class="chem-svg" viewBox="0 0 320 220" width="100%" height="220">
+        <!-- Fischer-Kreuz -->
+        <line x1="160" y1="45" x2="160" y2="175" stroke="var(--color-text)" stroke-width="2.5" />
+        <line x1="85" y1="110" x2="235" y2="110" stroke="var(--color-text)" stroke-width="2.5" />
+
+        <!-- C1 oben: Carboxygruppe -->
+        <rect x="125" y="15" width="70" height="30" rx="6" fill="rgba(220, 38, 38, 0.12)" stroke="var(--color-danger)" stroke-width="1.5" />
+        <text x="160" y="36" class="svg-chem-atom" fill="var(--color-danger)" text-anchor="middle" font-weight="bold">COOH</text>
+
+        <!-- C2 Zentrum: C-alpha (Chiralitätszentrum) -->
+        <circle cx="160" cy="110" r="16" fill="rgba(245, 158, 11, 0.2)" stroke="#f59e0b" stroke-width="2" />
+        <text x="160" y="115" class="svg-chem-atom" fill="var(--color-text)" text-anchor="middle" font-weight="bold">C</text>
+        <text x="172" y="103" font-size="14" fill="#f59e0b" font-weight="bold">*</text>
+
+        <!-- Links: Wasserstoffatom -->
+        <text x="70" y="116" class="svg-chem-atom" fill="var(--color-text-muted)" text-anchor="middle">H</text>
+
+        <!-- Rechts: Aminogruppe (D-Reihe!) -->
+        <rect x="220" y="95" width="60" height="30" rx="6" fill="rgba(217, 119, 6, 0.15)" stroke="var(--color-accent)" stroke-width="2" />
+        <text x="250" y="116" class="svg-chem-atom" fill="var(--color-accent)" text-anchor="middle" font-weight="bold">NH₂</text>
+        <text x="250" y="142" font-size="11" fill="var(--color-accent)" text-anchor="middle" font-weight="bold">Rechts = D</text>
+
+        <!-- Unten: Rest R = CH3 -->
+        <rect x="135" y="175" width="50" height="30" rx="6" fill="rgba(217, 119, 6, 0.12)" stroke="var(--color-accent)" stroke-width="1.5" />
+        <text x="160" y="196" class="svg-chem-atom" fill="var(--color-accent)" text-anchor="middle" font-weight="bold">CH₃</text>
+      </svg>
+    `,
+    details: `
+      <ul class="aa-details-list">
+        <li><strong>D-Konfiguration:</strong> In der Fischer-Projektion steht die Aminogruppe (−NH₂) auf der <strong>rechten Seite</strong> (D = dexter, rechts).</li>
+        <li><strong>Enantiomere Eigenschaften:</strong> D-Alanin hat denselben Schmelzpunkt und dieselbe Dichte wie L-Alanin, dreht jedoch linear polarisiertes Licht in die entgegengesetzte Richtung (<strong>optische Aktivität</strong>).</li>
+        <li><strong>Biologische Relevanz:</strong> Da Enzyme hochgradig stereospezifisch sind (Schlüssel-Schloss-Prinzip), können menschliche Ribosomen D-Aminosäuren nicht in Proteine einbauen. D-Aminosäuren kommen jedoch in Bakterienzellwänden vor.</li>
+      </ul>
+    `
+  },
+  'fischer-regeln': {
+    title: 'Die Regeln der Fischer-Projektion für Aminosäuren',
+    badges: '<span class="chem-chip chip-general">Fischer-Konvention</span> <span class="chem-chip chip-protein">Stereochemische Regeln</span>',
+    svg: `
+      <div style="padding: 1.5rem; background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border-color); text-align: left; font-size: 0.9rem;">
+        <div style="font-weight: 800; color: var(--color-primary); margin-bottom: 0.75rem;">Die 4 Grundregeln für Aminosäuren:</div>
+        <ol style="padding-left: 1.25rem; line-height: 1.6;">
+          <li><strong>Senkrechte Kohlenstoffkette:</strong> Die Hauptkette aus Kohlenstoffatomen wird vertikal ausgerichtet.</li>
+          <li><strong>Höchstoxidiertes C-Atom oben:</strong> Das C-Atom mit der höchsten Oxidationsstufe (die Carboxygruppe <code>−COOH</code>, C1) steht stets ganz <strong>oben</strong>.</li>
+          <li><strong>Rest R unten:</strong> Die variable Seitenkette (Rest R, z. B. <code>−CH₃</code> bei Alanin) steht <strong>unten</strong>.</li>
+          <li><strong>Räumliche Ausrichtung:</strong> Waagrechte Bindungen am zentralen C-Atom zeigen zum Betrachter (nach vorne); senkrechte Bindungen nach hinten. Zeigt <code>−NH₂</code> nach <strong>links</strong>, liegt die <strong>L-Form</strong> vor; zeigt sie nach <strong>rechts</strong>, die <strong>D-Form</strong>.</li>
+        </ol>
+      </div>
+    `,
+    details: `
+      <ul class="aa-details-list">
+        <li><strong>Merksatz für Aminosäuren:</strong> „<strong>L</strong>-Aminosäure = Aminogruppe <strong>l</strong>inks!“</li>
+        <li><strong>Vergleich zu Zuckern:</strong> Während bei Zuckern das am weitesten von C1 entfernte Chiralitätszentrum (C5) über D/L entscheidet, entscheidet bei den Aminosäuren direkt das <strong>zentrale C-Atom (C2)</strong>.</li>
+      </ul>
+    `
+  }
+};
+
+function initAminoAcidInspector() {
+  const tabs = document.querySelectorAll('#aaInspectorTabs .step-tab-btn');
+  const display = document.getElementById('aaInspectorDisplay');
+  if (!tabs.length || !display) return;
+
+  function renderAA(key) {
+    const data = AMINO_ACID_INSPECTOR_DATA[key];
+    if (!data) return;
+
+    display.innerHTML = `
+      <div class="aa-formula-card" style="margin-top: 1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+          <h4 style="color: var(--color-text); margin: 0; font-size: 1.05rem;">${data.title}</h4>
+          <div>${data.badges}</div>
+        </div>
+        <div class="aa-explorer-grid">
+          <div>${data.svg}</div>
+          <div style="text-align: left;">${data.details}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active', 'protein-active'));
+      tab.classList.add('active', 'protein-active');
+      const key = tab.getAttribute('data-aa');
+      renderAA(key);
+    });
+  });
+
+  // Initialer Render
+  renderAA('l-alanin');
+}
+
+// ==========================================================================
+// 8b. Interaktiver Haworth-Ringschluss-Explorer
+// ==========================================================================
+
+const HAWORTH_STEP_DATA = {
+  '1': {
+    title: 'Schritt 1: Offene Kette (Fischer-Form) – Carbonylzentrum & C5-OH',
+    badge: '<span class="chem-chip chip-carbo">Offene Aldohexose</span> <span class="chem-chip chip-general">C1-Carbonyl &amp; C5-OH</span>',
+    content: `
+      <div class="aa-explorer-grid">
+        <div style="text-align: center;">
+          <img src="assets/glucose_fischer_projektion.png" alt="D-Glucose in Fischer-Projektion" style="max-height: 240px; border-radius: 8px;">
+        </div>
+        <div style="font-size: 0.92rem; line-height: 1.6;">
+          <h5 style="color: var(--color-carbo); font-size: 1rem; margin-bottom: 0.5rem;">Die zwei Schlüssel-Akteure des Ringschlusses:</h5>
+          <ul>
+            <li><strong>1. Carbonylgruppe am C1 (Aldehyd):</strong> Das C1-Atom ist durch den doppelbindigen Sauerstoff stark positiv polarisiert (<strong>elektrophiles Zentrum δ⁺</strong>).</li>
+            <li><strong>2. Hydroxygruppe am C5:</strong> Das Sauerstoffatom der C5-OH-Gruppe besitzt zwei freie Elektronenpaare und fungiert als <strong>nucleophiles Angriffs-Zentrum</strong>.</li>
+            <li><strong>D-Reihe:</strong> Weil die C5-OH-Gruppe in der Fischer-Projektion nach rechts zeigt, gehört Glucose zur <strong>D-Reihe</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  '2': {
+    title: 'Schritt 2: Faltung der Kette & nucleophiler Angriff (Halbacetal-Bildung)',
+    badge: '<span class="chem-chip chip-carbo">Intramolekularer Angriff</span> <span class="chem-chip chip-general">Halbacetal-Bildung</span>',
+    content: `
+      <div class="aa-explorer-grid">
+        <div style="text-align: center; background: var(--bg-card); padding: 1.25rem; border-radius: 8px; border: 1px solid var(--border-color);">
+          <svg class="chem-svg" viewBox="0 0 320 200" width="100%" height="190">
+            <!-- Hufeisenförmige Kette schematisch -->
+            <path d="M 60 120 C 60 50, 240 50, 240 120 C 240 160, 160 170, 100 135" fill="none" stroke="var(--color-carbo)" stroke-width="3" stroke-dasharray="4,4" />
+            <!-- C1 Aldehyd -->
+            <circle cx="70" cy="115" r="14" fill="rgba(22, 163, 74, 0.2)" stroke="var(--color-carbo)" stroke-width="2" />
+            <text x="70" y="120" font-weight="bold" fill="var(--color-carbo)" text-anchor="middle">C1</text>
+            <text x="70" y="90" font-size="11" fill="var(--color-danger)" text-anchor="middle" font-weight="bold">δ⁺ (C=O)</text>
+            
+            <!-- Pfeil nucleophiler Angriff von C5-OH auf C1 -->
+            <path d="M 175 160 Q 110 175 85 125" fill="none" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrow)" />
+            
+            <!-- C5-OH -->
+            <circle cx="185" cy="155" r="14" fill="rgba(245, 158, 11, 0.25)" stroke="#f59e0b" stroke-width="2" />
+            <text x="185" y="160" font-weight="bold" fill="#b45309" text-anchor="middle">C5</text>
+            <text x="220" y="160" font-size="12" fill="#b45309" font-weight="bold">−OH :</text>
+            
+            <text x="160" y="30" font-size="11" fill="var(--color-text-muted)" text-anchor="middle" font-style="italic">Freie Drehbarkeit führt zur Hufeisen-Faltung</text>
+          </svg>
+        </div>
+        <div style="font-size: 0.92rem; line-height: 1.6;">
+          <h5 style="color: var(--color-accent); font-size: 1rem; margin-bottom: 0.5rem;">Der Reaktionsmechanismus:</h5>
+          <ul>
+            <li><strong>Konformationelle Faltung:</strong> Durch freie Drehbarkeit um die C−C-Einfachbindungen krümmt sich die Kette im Wasser so, dass die C5-OH-Gruppe direkt an das Carbonyl-C1 herangeführt wird.</li>
+            <li><strong>Nucleophiler Angriff:</strong> Ein freies Elektronenpaar des C5-Sauerstoffs greift das Carbonyl-Kohlenstoffatom C1 an.</li>
+            <li><strong>Halbacetal-Schluss:</strong> Die C=O-Doppelbindung öffnet sich. Das Proton der C5-OH wandert an den Carbonylsauerstoff. Es entsteht ein stabiler <strong>Sechsring mit Sauerstoffbrücke (Halbacetal / Pyranose)</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  '3': {
+    title: 'Schritt 3: Haworth-Projektion – Neues anomeres Chiralitätszentrum (α vs. β)',
+    badge: '<span class="chem-chip chip-carbo">Anomeres C1* (5. Chiralitätszentrum)</span> <span class="chem-chip chip-general">FLoH-Regel</span>',
+    content: `
+      <div style="margin-bottom: 1rem;">
+        <p style="font-size: 0.92rem;">
+          Durch den Ringschluss wird das ehemals planare (sp²-hybridisierte) Carbonyl-C1-Atom zu einem
+          <strong>neuen, fünften Chiralitätszentrum (dem anomeren Kohlenstoffatom C1*)</strong>!
+          Je nachdem, von welcher Seite der Angriff erfolgte, unterscheidet man zwei Anomere:
+        </p>
+      </div>
+      <div class="aa-explorer-grid">
+        <div style="text-align: center; background: var(--bg-card); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
+          <div style="font-weight: 700; color: var(--color-carbo); margin-bottom: 0.5rem;">α-D-Glucopyranose (C1-OH unten)</div>
+          <img src="assets/glucose_haworth_alpha.png" alt="α-D-Glucopyranose" style="max-height: 180px;">
+        </div>
+        <div style="text-align: center; background: var(--bg-card); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
+          <div style="font-weight: 700; color: var(--color-primary); margin-bottom: 0.5rem;">β-D-Glucopyranose (C1-OH oben)</div>
+          <img src="assets/glucose_haworth_beta.png" alt="β-D-Glucopyranose" style="max-height: 180px;">
+        </div>
+      </div>
+      <div style="margin-top: 1rem; background: var(--bg-primary); padding: 1rem; border-radius: 8px; font-size: 0.88rem; line-height: 1.5;">
+        <strong>Die FLoH-Regel im Sechsring:</strong>
+        C3-OH stand in Fischer links → steht in Haworth <strong>oben</strong>!<br>
+        C2-OH und C4-OH standen in Fischer rechts → stehen in Haworth <strong>unten</strong>.<br>
+        Am anomeren C1 entscheidet die Orientierung: <strong>α-Form = OH unten (trans zu C6)</strong> → Baustein von Stärke (Amylose/Amylopektin); <strong>β-Form = OH oben (cis zu C6)</strong> → Baustein von Cellulose!
+      </div>
+    `
+  }
+};
+
+function initHaworthStepExplorer() {
+  const tabs = document.querySelectorAll('#haworthStepTabs .step-tab-btn');
+  const display = document.getElementById('haworthStepDisplay');
+  if (!tabs.length || !display) return;
+
+  function renderStep(stepKey) {
+    const data = HAWORTH_STEP_DATA[stepKey];
+    if (!data) return;
+
+    display.innerHTML = `
+      <div class="aa-formula-card" style="margin-top: 1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+          <h4 style="color: var(--color-text); margin: 0; font-size: 1.05rem;">${data.title}</h4>
+          <div>${data.badge}</div>
+        </div>
+        <div style="text-align: left;">${data.content}</div>
+      </div>
+    `;
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active', 'carbo-active'));
+      tab.classList.add('active', 'carbo-active');
+      const step = tab.getAttribute('data-step');
+      renderStep(step);
+    });
+  });
+
+  // Initialer Render Schritt 1
+  renderStep('1');
+}
+
+// ==========================================================================
+// 9. Diagnose-Quiz & Auswertung (10 BE)
 // ==========================================================================
 
 function initQuiz() {
