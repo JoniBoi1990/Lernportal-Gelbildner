@@ -25,11 +25,11 @@ Dieses Lernportal setzt diesen Bildungsplan-Kontext als **dualen Vergleichspfad*
              ┌───────────────────────┴───────────────────────┐
              ▼                                               ▼
       [Strang A: Proteine]                        [Strang B: Kohlenhydrate]
-   • Aminosäuren & Chiralität                  • Verweis Carrageen (Wikipedia)
-   • Zwitterionen-Struktur                     • D-Glucose: Fischer & Haworth
-   • Peptidbindung (Kondensation)              • Glykosidische Bindung
-   • Primär-, Sekundär-, Tertiärstruktur       • Stärke: Amylose vs. Amylopektin
-   • Netzwerkbildung über H-Brücken            • Netzwerkbildung über H-Brücken
+   • Aminosäuren & Chiralität                  • D-Glucose & D-Fructose (Aldo-/Ketose)
+   • Zwitterionen-Struktur (IEP)               • D-Glucose: Fischer, Ringschluss & Haworth
+   • Peptidbindung (Kondensation/Hydrolyse)    • Disaccharid-Simulator (Maltose/Saccharose)
+   • Primär- bis Quartärstruktur (Kollagen)    • Stärke (Amylose/Amylopektin) vs. Cellulose
+   • Denaturierung vs. enzymat. Hydrolyse      • Transfer auf Iota-Carrageen (0,15 g)
              │                                               │
              └───────────────────────┬───────────────────────┘
                                      ▼
@@ -38,8 +38,8 @@ Dieses Lernportal setzt diesen Bildungsplan-Kontext als **dualen Vergleichspfad*
              derselbe makroskopische Effekt (Gelbildung)
                                      │
                     [Diagnose & Portfolio-Leistungsnachweis]
-                 • Formatives Quiz mit Sofort-Feedback (10 BE)
-                 • Klausur-Transferaufgaben (AFB I–III, 15 BE)
+                 • Formatives Quiz mit Erklär-Feedback (16 BE)
+                 • Klausur-Transferaufgaben (AFB II–III, 22 BE)
                  • Kompetenzraster Bildungsplan 3.3.3
                  • A4-Druckexport für die Lehrkraft
 ```
@@ -55,26 +55,26 @@ Dieses Lernportal setzt diesen Bildungsplan-Kontext als **dualen Vergleichspfad*
    * Interaktive viskoelastische Verformung: Beim Ziehen mit der Maus/Touch federt das Gel-Netzwerk elastisch zurück; im flüssigen Sol weichen die gelösten Ketten und das Wasser hydrodynamisch aus.
 2. **Aminosäuren- & Proteinstruktur-Baukasten (BP 3.3.3):**
    * **Interaktiver Aminosäure- & Chiralitäts-Inspector:** Vergleichende Betrachtung von L-Alanin (chiral, Cα*, L-Reihe), Glycin (achirale Ausnahme mit R = H und Spiegelebene), D-Alanin (Enantiomer) sowie systematische Fischer-Projektionsregeln für Aminosäuren.
-   * Detaillierte Darstellung der funktionellen Gruppen: Basische **Aminogruppe** (−NH₂ / −NH₃⁺) und saure **Carboxygruppe** (−COOH / −COO⁻) sowie intramolekulare Protonenübertragung zum **Zwitterion** am isoelektrischen Punkt (IE).
-   * **Dipeptid-Kondensationssimulator:** Klick-Interaktion zur Verknüpfung von Glycin und Alanin zu Glycylalanin unter H₂O-Abspaltung.
+   * Detaillierte Darstellung der funktionellen Gruppen: Basische **Aminogruppe** (−NH₂ / Ammoniumgruppe −NH₃⁺) und saure **Carboxygruppe** (−COOH / Carboxylatgruppe −COO⁻) sowie intramolekulare Protonenübertragung zum **Zwitterion** am isoelektrischen Punkt (IEP).
+   * **Dipeptid-Kondensationssimulator:** Klick-Interaktion zur Verknüpfung von Glycin und L-Alanin zu Glycylalanin (+ H₂O) mit Rückreaktion (Hydrolyse).
    * **Geometrie der Peptidbindung:** Planarer Charakter durch Mesomerie (ca. 40 % Doppelbindungscharakter der C−N-Bindung, keine freie Drehbarkeit bei Raumtemperatur, 6 Atome in einer Ebene).
-   * Stufenweiser Struktur-Explorer von der Aminosäuresequenz (Primärstruktur) über α-Helix/β-Faltblatt (Sekundärstruktur mit H-Brücken im Rückgrat) bis zum globulären Knäuel (Tertiärstruktur mit den 4 Seitenketten-Wechselwirkungen) und Kollagen-Tripelhelix-Knotenpunkten.
-   * Erklärung des Kiwi-/Ananas-Phänomens (Proteolyse und enzymatische Hydrolyse durch Actinidain/Bromelain vs. thermische Denaturierung).
+   * Stufenweiser Struktur-Explorer von der Primärstruktur über Sekundärstruktur (α-Helix/β-Faltblatt mit H-Brücken im Rückgrat) und Tertiärstruktur (4 Seitenketten-Wechselwirkungen) bis zur **Quartärstruktur** (Kollagen-Tripelhelix & Gelatine-Netzwerk).
+   * Direkter Vergleich **Thermische Denaturierung vs. enzymatische Hydrolyse (Proteolyse)** am Kiwi-/Ananas-Rätsel (Actinidain/Bromelain).
 
 3. **Monosaccharid-, Disaccharid- & Polysaccharid-Architekt (BP 3.3.3):**
-   * **Die Carbonylgruppe im Fokus:** Vergleich zwischen Aldohexosen (endständiges C1-Aldehyd in D-Glucose) und Ketohexosen (nicht-endständige C2-Ketogruppe in D-Fructose).
+   * **Die Carbonylgruppe im Fokus:** Vergleich zwischen Aldohexosen (endständiges C1-Aldehyd in D-Glucose, Pyranose) und Ketohexosen (nicht-endständige C2-Ketogruppe in D-Fructose, Furanose).
    * **Chiralitätszentren & Fischer-Projektion:** D-Glucose mit 4 asymmetrischen C-Atomen (C2–C5), Ta-Tü-Ta-Ta-Regel und D-Zuordnung am referenzgebenden C5.
    * **Interaktiver 3-Phasen-Ringschluss-Explorer:**
      * Phase 1: Offene Kette mit Carbonyl-C1 (elektrophil δ⁺) und nucleophiler C5-OH-Gruppe.
-     * Phase 2: Konformationelle Faltung und intramolekularer Angriff (Halbacetal-Mechanismus).
-     * Phase 3: Haworth-Projektion (Sechsring / Pyranose) mit neuem anomeren Chiralitätszentrum am C1 (Umschaltung zwischen α- und β-Anomer) sowie Veranschaulichung der **FLoH-Regel** („Fischer links – oben Haworth“).
-   * **Disaccharid-Kondensation:** Bildung der glykosidischen Bindung (Vollacetal) am Beispiel Maltose (α-1,4), Saccharose (α-1,β-2-glykosidisch, nicht-reduzierend) und Lactose (β-1,4).
-   * **Polysaccharid-Vergleich:** Lineare, linksgängige Helix der **Amylose** (α-1,4) mit H-Brücken-Gelbildung (Retrogradation) vs. baumartig verzweigtes Riesenmolekül **Amylopektin** (zusätzliche α-1,6-Verzweigungen alle 24–30 Monomere).
+     * Phase 2: Konformationelle Faltung und intramolekularer nucleophiler Angriff (Halbacetal-Mechanismus mit Pfeildiagramm).
+     * Phase 3: Haworth-Projektion (Sechsring / Pyranose) mit neuem 5. Chiralitätszentrum am C1 (α- vs. β-Anomer, Mutarotationsgleichgewicht) und zentraler **FLoH-Regel** („Fischer links – oben Haworth“).
+   * **Interaktiver Disaccharid-Kondensations-Simulator:** Klick-Interaktion zur α-1,4-Verknüpfung zweier α-D-Glucopyranosen zu **Maltose** (+ H₂O, reduzierend) sowie Umschaltung auf **Saccharose** (α-1,β-2-glykosidisch, nicht-reduzierend) und Vergleich mit **Lactose** (β-1,4, reduzierend).
+   * **Polysaccharid-Vergleich & Carrageen-Transfer:** Lineare, linksgängige Helix der **Amylose** (α-1,4, Gelbildung durch Retrogradation) vs. baumartig verzweigtes **Amylopektin** (zusätzliche α-1,6-Verzweigungen) vs. **Cellulose** (β-1,4-verknüpfte, gestreckte Fasern – kein Gel!) sowie schlüssiger Rückbezug auf die 0,15 g **Iota-Carrageen** im Panna-Cotta-Labor (Doppelhelices + Ca²⁺-Ionenbrücken an Sulfatgruppen).
 
 4. **Diagnose- und Kompetenzmodul:**
-   * Streng auf die im Portal behandelten Inhalte abgestimmt (ohne externe experimentelle Nachweise).
-   * Formatives Quiz (5 Aufgaben, 10 BE) mit Sofort-Feedback.
-   * Drei offene Klausur-Transferaufgaben (15 BE) nach AFB I–III mit einblendbarer Musterlösung und Bildungsplan-Operatoren.
+   * Streng auf die im Portal behandelten Inhalte und Operatoren des Bildungsplans BW Basisfach abgestimmt (Single-Operator-Prinzip).
+   * Formatives Quiz (8 Aufgaben, 16 BE) mit erklärendem Sofort-Feedback.
+   * Vier offene Klausur-Transferaufgaben (22 BE) über AFB II–III mit einblendbarer Musterlösung und Bildungsplan-Operatoren.
    * Selbstevaluationsraster zu den Kompetenzen 3.3.3 (3 & 4) mit permanenter Speicherung im `localStorage`.
 
 ---

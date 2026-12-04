@@ -102,6 +102,58 @@ body {
   transition: background-color var(--transition-normal), color var(--transition-normal);
 }
 
+/* Accessibility Utilities */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 1000;
+  background: var(--color-primary);
+  color: #ffffff;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Print Only Headers & Footers (Hidden on Screen) */
 .print-header,
 .print-footer {
@@ -247,7 +299,7 @@ body {
   font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
-  border-bottom: 2px solid transparent;
+  border-bottom: 3px solid transparent;
   white-space: nowrap;
   transition: all var(--transition-normal);
 }
@@ -857,6 +909,13 @@ input[type="range"] {
   justify-content: center;
 }
 
+.chem-svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
 .svg-chem-atom {
   font-family: var(--font-mono);
   font-size: 18px;
@@ -922,6 +981,78 @@ input[type="range"] {
   font-weight: 600;
 }
 
+.mol-subnote {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin-top: 0.3rem;
+}
+
+.water-byproduct {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--radius-sm);
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.equilibrium-strip {
+  margin-top: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.equilibrium-strip .eq-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-text-muted);
+}
+
+.equilibrium-strip code {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.criteria-card {
+  padding: 1.05rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  margin-bottom: 0;
+}
+
+.criteria-card h5 {
+  font-size: 0.96rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.criteria-card p {
+  font-size: 0.86rem;
+  margin-bottom: 0;
+  color: var(--color-text);
+}
+
+.mono-formula-chip {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  background: var(--bg-card);
+  padding: 0.5rem;
+  border-radius: 6px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+}
+
 .highlight-group {
   padding: 0.15rem 0.35rem;
   border-radius: var(--radius-sm);
@@ -968,6 +1099,12 @@ input[type="range"] {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 0.1rem;
+  transition: transform 0.25s ease;
+}
+
+.reaction-arrow-wrap.active {
+  transform: scale(1.06);
 }
 
 .arrow-symbol {
@@ -980,6 +1117,11 @@ input[type="range"] {
   font-size: 0.74rem;
   font-weight: 700;
   color: var(--color-danger);
+}
+
+.arrow-cond.arrow-bottom {
+  color: var(--color-text-muted);
+  font-weight: 600;
 }
 
 .reaction-action-bar {
@@ -1007,8 +1149,9 @@ input[type="range"] {
 }
 
 .struct-tab {
+  position: relative;
   padding: 0.55rem 1rem;
-  border: 1px solid var(--border-color);
+  border: 2px solid var(--border-color);
   background: var(--bg-secondary);
   border-radius: var(--radius-md);
   font-family: var(--font-main);
@@ -1016,6 +1159,7 @@ input[type="range"] {
   font-weight: 600;
   color: var(--color-text-muted);
   cursor: pointer;
+  white-space: nowrap;
   transition: all var(--transition-normal);
 }
 
@@ -1028,6 +1172,8 @@ input[type="range"] {
   background: var(--color-primary);
   border-color: var(--color-primary);
   color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .structure-display-area {
@@ -1190,6 +1336,40 @@ input[type="range"] {
   margin-bottom: 0.45rem;
 }
 
+.denaturation-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1rem;
+}
+
+.denat-col {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+}
+
+.denat-col h5 {
+  font-size: 0.96rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  color: var(--color-text);
+}
+
+.denat-col p {
+  font-size: 0.86rem;
+  margin-bottom: 0.55rem;
+  color: var(--color-text);
+}
+
+.denat-col .denat-praxis {
+  margin-bottom: 0;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--border-color);
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+}
+
 .practical-tip {
   margin-top: 0.75rem;
   padding-top: 0.75rem;
@@ -1266,8 +1446,8 @@ input[type="range"] {
 /* Polysaccharid Vergleich */
 .polysaccharide-compare-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.25rem;
   margin-bottom: 1.5rem;
 }
 
@@ -1275,11 +1455,16 @@ input[type="range"] {
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 1.5rem;
+  padding: 1.35rem;
 }
 
 .amylose-card { border-top: 4px solid #0284c7; }
 .amylopectin-card { border-top: 4px solid #16a34a; }
+.cellulose-card { border-top: 4px solid var(--color-accent); }
+
+.disaccharide-panel.hidden {
+  display: none;
+}
 
 .poly-badge {
   font-size: 0.72rem;
@@ -1333,6 +1518,18 @@ input[type="range"] {
   color: var(--color-text);
   text-transform: uppercase;
   letter-spacing: 0.03em;
+}
+
+.comparison-table tbody th {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.88rem;
+  background: transparent;
+  vertical-align: top;
+}
+
+.comparison-table tbody td {
+  vertical-align: top;
 }
 
 .comparison-table tbody tr:hover {
@@ -1471,6 +1668,14 @@ details[open] .acc-chevron {
 
 .q-feedback.visible {
   display: block;
+}
+
+.q-feedback-detail {
+  margin-top: 0.3rem;
+  font-weight: 400;
+  color: var(--color-text);
+  font-size: 0.84rem;
+  line-height: 1.45;
 }
 
 .quiz-btn-bar {
@@ -1755,7 +1960,7 @@ details[open] .acc-chevron {
 .step-tab-btn {
   background: var(--bg-primary);
   color: var(--color-text-muted);
-  border: 1px solid var(--border-color);
+  border: 2px solid var(--border-color);
   border-radius: var(--radius-pill);
   padding: 0.45rem 1rem;
   font-size: 0.86rem;
@@ -1777,19 +1982,36 @@ details[open] .acc-chevron {
   background: var(--color-primary);
   color: #ffffff;
   border-color: var(--color-primary);
-  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.25);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .step-tab-btn.active.carbo-active {
   background: var(--color-carbo);
   border-color: var(--color-carbo);
-  box-shadow: 0 2px 4px rgba(22, 163, 74, 0.25);
 }
 
 .step-tab-btn.active.protein-active {
   background: var(--color-protein);
   border-color: var(--color-protein);
-  box-shadow: 0 2px 4px rgba(2, 132, 199, 0.25);
+}
+
+/* Modul-Fußnavigation */
+.module-footer-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.module-footer-next {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
 .step-pane {
@@ -1984,8 +2206,11 @@ details[open] .acc-chevron {
   .app-header,
   .main-nav,
   .btn,
+  .skip-link,
   .simulator-wrapper,
   .branch-selector,
+  .module-footer-nav,
+  .reaction-action-bar,
   .quiz-btn-bar,
   .solution-toggle-wrap button,
   .portfolio-export-box {
@@ -2025,8 +2250,10 @@ details[open] .acc-chevron {
     color: #444;
   }
 
-  .print-school-meta h1 {
+  .print-school-meta h1,
+  .print-school-meta .print-doc-title {
     font-size: 16pt;
+    font-weight: 800;
     margin-top: 0.5rem;
   }
 
