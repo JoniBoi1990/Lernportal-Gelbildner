@@ -4,16 +4,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lernportal: Gele &amp; Naturstoffe – Panna Cotta, Proteine &amp; Kohlenhydrate</title>
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var qTheme = params.get("theme");
+        var theme = null;
+        if (qTheme === "light" || qTheme === "dark") {
+          theme = qTheme;
+        } else {
+          var saved = localStorage.getItem("birklehof_gele_theme");
+          if (saved === "light" || saved === "dark") theme = saved;
+        }
+        if (theme) {
+          document.documentElement.setAttribute("data-theme", theme);
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = theme;
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <title>Gele &amp; Naturstoffe — Lernportal · Schule Birklehof</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet">
 </head>
 
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite-defs" aria-hidden="true">
+    <defs>
+      <symbol id="icon-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+      </symbol>
+      <symbol id="icon-printer" viewBox="0 0 24 24">
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+        <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/>
+        <rect x="6" y="14" width="12" height="8" rx="1"/>
+      </symbol>
+    </defs>
+  </svg>
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
 
   <!-- Print-Header für den offiziellen Leistungsnachweis (nur beim Drucken sichtbar) -->
@@ -35,31 +67,30 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-badge">BF Kursstufe</div>
+        <img src="assets/mint_logo.png" alt="MINT-freundliche Schule" class="brand-logo brand-mint">
+        <span class="brand-divider" aria-hidden="true"></span>
         <div class="brand-text">
           <h1>Gele &amp; Naturstoffe</h1>
-          <p class="subtitle">Von der Panna Cotta zur Makromolekülstruktur • Chemie Basisfach BW</p>
+          <p class="subtitle">Basisfach Kursstufe · Schule Birklehof</p>
         </div>
       </div>
 
       <!-- Benutzerdaten & Global Controls -->
       <div class="header-actions">
-        <div class="user-meta-inputs">
-          <label class="visually-hidden" for="studentNameInput">Dein Name</label>
-          <input type="text" id="studentNameInput" placeholder="Dein Name" autocomplete="name" title="Name der Schülerin / des Schülers">
-          <label class="visually-hidden" for="studentCourseInput">Chemie-Kurs</label>
-          <input type="text" id="studentCourseInput" placeholder="Kurs (z.B. CH-BF-1)" title="Chemie-Kurs">
-        </div>
         <div class="score-display" title="Dein aktueller Punktestand im Diagnose-Quiz">
-          <span class="score-icon" aria-hidden="true">★</span>
-          <span id="globalScoreText">0 / 16 BE (MC)</span>
+          <span id="globalScoreText">0 / 16 BE</span>
         </div>
         <button id="themeToggleBtn" type="button" class="btn btn-outline btn-icon" aria-label="Hell-/Dunkelmodus umschalten" title="Hell-/Dunkelmodus umschalten">
-          <span class="theme-icon" aria-hidden="true">🌓</span>
+          <span class="theme-to-dark"><svg class="icon" aria-hidden="true"><use href="#icon-moon"/></svg></span>
+          <span class="theme-to-light"><svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg></span>
         </button>
         <button id="printBtn" type="button" class="btn btn-primary" aria-label="Portfolio als PDF drucken oder exportieren" title="Portfolio als PDF drucken oder exportieren">
-          <span>🖨️ PDF / Druck</span>
+          <svg class="icon" aria-hidden="true"><use href="#icon-printer"/></svg>
+          <span>PDF / Druck</span>
         </button>
+        <span class="brand-school-wrap">
+          <img src="assets/birklehof_logo.png" alt="Schule Birklehof" class="brand-logo brand-school">
+        </span>
       </div>
     </div>
 
@@ -68,26 +99,26 @@
       <div class="nav-container">
         <button type="button" class="nav-tab active" data-target="modul-0" aria-current="page">
           <span class="tab-num">0</span>
-          <span class="tab-label">Panna Cotta Labor</span>
+          <span class="tab-label">Panna Cotta</span>
         </button>
         <button type="button" class="nav-tab" data-target="modul-solgel">
-          <span class="tab-num">🔬</span>
-          <span class="tab-label">Sol-Gel-Simulator</span>
+          <span class="tab-num">1</span>
+          <span class="tab-label">Sol-Gel</span>
         </button>
         <button type="button" class="nav-tab" data-target="modul-proteine">
           <span class="tab-num">A</span>
-          <span class="tab-label">Strang A: Proteine</span>
+          <span class="tab-label">Proteine</span>
         </button>
         <button type="button" class="nav-tab" data-target="modul-kohlenhydrate">
           <span class="tab-num">B</span>
-          <span class="tab-label">Strang B: Kohlenhydrate</span>
+          <span class="tab-label">Kohlenhydrate</span>
         </button>
         <button type="button" class="nav-tab" data-target="modul-synthese">
-          <span class="tab-num">⚖️</span>
-          <span class="tab-label">Synthese &amp; Vergleich</span>
+          <span class="tab-num">2</span>
+          <span class="tab-label">Vergleich</span>
         </button>
         <button type="button" class="nav-tab" data-target="modul-diagnose">
-          <span class="tab-num">✓</span>
+          <span class="tab-num">3</span>
           <span class="tab-label">Diagnose &amp; Portfolio</span>
         </button>
       </div>
@@ -96,6 +127,14 @@
 
   <!-- Hauptinhalt mit Modul-Sektionen -->
   <main class="app-main" id="main-content" tabindex="-1">
+    <section class="user-meta-bar no-print" aria-label="Schülerangaben für das Portfolio">
+      <div class="user-meta-inputs">
+        <label for="studentNameInput">Name</label>
+        <input type="text" id="studentNameInput" placeholder="Vorname Nachname" autocomplete="name" title="Name der Schülerin / des Schülers">
+        <label for="studentCourseInput">Kurs</label>
+        <input type="text" id="studentCourseInput" placeholder="z. B. CH-BF-1" title="Chemie-Kurs">
+      </div>
+    </section>
 
     <!-- ========================================================================= -->
     <!-- MODUL 0: Einstieg & Küchenlabor (Panna Cotta)                             -->
@@ -145,7 +184,7 @@
           <div class="ingredients-box">
             <h4>Rezeptur (pro Portion):</h4>
             <ul>
-              <li><strong>0,15 g Iota-Carrageen</strong> (sehr geringe Dosis!)</li>
+              <li><strong>0,15 g Iota-Carrageen</strong> (sehr geringe Dosis)</li>
               <li>130 g Sahne</li>
               <li>120 g Milch</li>
               <li>25 g Zucker</li>
@@ -155,10 +194,10 @@
           <div class="steps-box">
             <h4>Herstellungsschritte:</h4>
             <ol>
-              <li>Carrageen-Pulver trocken mit dem Zucker vermengen (fein dispergieren, um Klumpenbildung zu verhindern!).</li>
+              <li>Carrageen-Pulver trocken mit dem Zucker vermengen (fein dispergieren, um Klumpenbildung zu verhindern).</li>
               <li>Milch und Sahne im Topf vorlegen, Zucker-Carrageen-Mischung klumpenfrei einrühren.</li>
               <li>Unter ständigem Rühren aufkochen (Aktivierungstemperatur &gt; 80 °C).</li>
-              <li>Auf ca. <strong>30–35 °C</strong> abkühlen, in Förmchen füllen und kühl stellen (geliert bereits bei Raumtemperatur!).</li>
+              <li>Auf ca. <strong>30–35 °C</strong> abkühlen, in Förmchen füllen und kühl stellen (geliert bereits bei Raumtemperatur).</li>
             </ol>
           </div>
         </div>
@@ -167,7 +206,7 @@
       <!-- Didaktische Brücke & Leitfragen -->
       <div class="infobox highlight-box">
         <div class="infobox-header">
-          <span class="info-icon" aria-hidden="true">💡</span>
+          <span class="info-icon" aria-hidden="true"></span>
           <h3>Leitfragen für deinen Forschungsweg</h3>
         </div>
         <ul class="aa-details-list" style="margin-bottom: 0.75rem;">
@@ -182,13 +221,13 @@
           <p><strong>Empfohlener Lernpfad:</strong></p>
           <div class="button-group">
             <button type="button" class="btn btn-primary" onclick="switchModule('modul-solgel')">
-              🔬 Schritt 1: Phänomen im Sol-Gel-Simulator testen
+              Schritt 1: Phänomen im Sol-Gel-Simulator testen
             </button>
             <button type="button" class="btn btn-protein" onclick="switchModule('modul-proteine')">
-              👉 Strang A: Proteine (Gelatine &amp; Aminosäuren)
+              Strang A: Proteine (Gelatine &amp; Aminosäuren)
             </button>
             <button type="button" class="btn btn-carbo" onclick="switchModule('modul-kohlenhydrate')">
-              👉 Strang B: Kohlenhydrate (Stärke, Carrageen &amp; Zucker)
+              Strang B: Kohlenhydrate (Stärke, Carrageen &amp; Zucker)
             </button>
           </div>
         </div>
@@ -236,10 +275,10 @@
                 <input type="radio" name="viewMode" value="all" checked> Gesamtansicht
               </label>
               <label class="radio-pill">
-                <input type="radio" name="viewMode" value="network"> 🕸️ Netz-Struktur
+                <input type="radio" name="viewMode" value="network"> Netz-Struktur
               </label>
               <label class="radio-pill">
-                <input type="radio" name="viewMode" value="hydration"> 💧 Hydratisierung
+                <input type="radio" name="viewMode" value="hydration"> Hydratisierung
               </label>
             </div>
           </div>
@@ -247,9 +286,9 @@
           <div class="control-group">
             <label>Interaktive Hervorhebungen:</label>
             <div class="btn-group-toggle">
-              <button id="toggleHydrationBtn" type="button" aria-pressed="true" class="btn btn-sm btn-outline active" title="Hydrathülle und H-Brücken zwischen Polymer und Wasser anzeigen">💧 Hydrathülle</button>
-              <button id="toggleJunctionsBtn" type="button" aria-pressed="true" class="btn btn-sm btn-outline active" title="Verknäulungsknoten (Junction Zones) hervorheben">🕸️ Verknäulung</button>
-              <button id="toggleWaterBtn" type="button" aria-pressed="true" class="btn btn-sm btn-outline active" title="Wassermoleküle ein-/ausblenden">🌊 H₂O anzeigen</button>
+              <button id="toggleHydrationBtn" type="button" aria-pressed="true" class="btn btn-sm btn-outline active" title="Hydrathülle und H-Brücken zwischen Polymer und Wasser anzeigen">Hydrathülle</button>
+              <button id="toggleJunctionsBtn" type="button" aria-pressed="true" class="btn btn-sm btn-outline active" title="Verknäulungsknoten (Junction Zones) hervorheben">Verknäulung</button>
+              <button id="toggleWaterBtn" type="button" aria-pressed="true" class="btn btn-sm btn-outline active" title="Wassermoleküle ein-/ausblenden">H₂O anzeigen</button>
             </div>
           </div>
 
@@ -296,7 +335,7 @@
           </div>
           <canvas id="solGelCanvas" width="600" height="450" aria-label="Interaktive Sol-Gel-Simulation auf Teilchenebene"></canvas>
           <div class="canvas-footer-tip">
-            💡 <strong>Tipp:</strong> Klicke und ziehe mit der Maus im Canvas: Im <strong>Gel</strong> dehnst du das elastische Netzwerk (viskoelastische Rückfederung); im <strong>Sol</strong> strömen die gelösten Ketten und das Wasser wie in einer Flüssigkeit frei davon!
+            <strong>Tipp:</strong> Klicke und ziehe mit der Maus im Canvas: Im <strong>Gel</strong> dehnst du das elastische Netzwerk (viskoelastische Rückfederung); im <strong>Sol</strong> strömen die gelösten Ketten und das Wasser wie in einer Flüssigkeit frei davon.
           </div>
         </div>
       </div>
@@ -381,7 +420,7 @@
         <div class="focus-box protein-theme">
           <div class="focus-box-header">
             <div class="focus-box-title">
-              <span>🧬</span> Strukturmerkmale: Aminogruppe, Carboxygruppe &amp; Zwitterionenstruktur
+              <span></span> Strukturmerkmale: Aminogruppe, Carboxygruppe &amp; Zwitterionenstruktur
             </div>
           </div>
           <div class="aa-explorer-grid">
@@ -455,7 +494,7 @@
         <div class="focus-box protein-theme">
           <div class="focus-box-header">
             <div class="focus-box-title">
-              <span>🪞</span> Molekülgeometrie: Chiralität, Enantiomere &amp; Fischer-Projektion
+              <span></span> Molekülgeometrie: Chiralität, Enantiomere &amp; Fischer-Projektion
             </div>
           </div>
 
@@ -469,20 +508,20 @@
           <!-- Interaktiver Aminosäure- & Chiralitäts-Inspector -->
           <div class="chem-step-explorer">
             <div style="margin-bottom: 0.85rem; font-weight: 700; color: var(--color-protein); font-size: 0.95rem;">
-              🔬 Interaktiver Struktur-Inspector: Wähle eine Aminosäure zum molekularen Vergleich:
+              Interaktiver Struktur-Inspector: Wähle eine Aminosäure zum molekularen Vergleich:
             </div>
             <div class="step-tabs-bar" id="aaInspectorTabs" role="tablist" aria-label="Aminosäure-Strukturvergleich">
               <button type="button" role="tab" aria-selected="true" class="step-tab-btn active protein-active" data-aa="l-alanin">
-                <span>🧬 L-Alanin (Chiral / Naturform)</span>
+                <span>L-Alanin (Chiral / Naturform)</span>
               </button>
               <button type="button" role="tab" aria-selected="false" class="step-tab-btn" data-aa="glycin">
-                <span>⚖️ Glycin (Achirale Ausnahme!)</span>
+                <span>Glycin (Achirale Ausnahme)</span>
               </button>
               <button type="button" role="tab" aria-selected="false" class="step-tab-btn" data-aa="d-alanin">
-                <span>🪞 D-Alanin (Spiegelbild / Enantiomer)</span>
+                <span>D-Alanin (Spiegelbild / Enantiomer)</span>
               </button>
               <button type="button" role="tab" aria-selected="false" class="step-tab-btn" data-aa="fischer-regeln">
-                <span>📏 Fischer-Projektionsregeln</span>
+                <span>Fischer-Projektionsregeln</span>
               </button>
             </div>
 
@@ -542,10 +581,10 @@
 
           <div class="reaction-action-bar">
             <button id="btnPerformPeptideReaction" type="button" class="btn btn-primary">
-              ⚡ Kondensation auslösen (Peptidbindung knüpfen)
+              Kondensation auslösen (Peptidbindung knüpfen)
             </button>
             <button id="btnResetPeptideReaction" type="button" class="btn btn-outline">
-              🔄 Zurücksetzen
+              Zurücksetzen
             </button>
           </div>
         </div>
@@ -554,7 +593,7 @@
         <div class="focus-box protein-theme" style="margin-top: 1.5rem;">
           <div class="focus-box-header">
             <div class="focus-box-title">
-              <span>📐</span> Bindungsgeometrie: Planarer Charakter der Peptidbindung &amp; Mesomerie
+              <span></span> Bindungsgeometrie: Planarer Charakter der Peptidbindung &amp; Mesomerie
             </div>
           </div>
 
@@ -631,7 +670,7 @@
               <p>
                 Hitze oder extreme pH-Werte lösen nur die <strong>zwischenmolekularen Wechselwirkungen</strong>
                 (Wasserstoffbrücken, Ionenbindungen, London-Kräfte). Sekundär-, Tertiär- und Quartärstruktur entfalten sich –
-                <strong>die Primärstruktur (kovalente Peptidbindungen) bleibt intakt!</strong>
+                <strong>die Primärstruktur (kovalente Peptidbindungen) bleibt intakt.</strong>
               </p>
               <p class="denat-praxis">
                 <strong>Praxisbezug:</strong> Kocht man frische Kiwi oder Ananas kurz auf, wird das dort enthaltene Enzym denaturiert. Sein aktives Zentrum verliert die Raumform und wird inaktiv.
@@ -643,7 +682,7 @@
               <p>
                 Proteolytische Enzyme (<em>Actinidain</em> in roher Kiwi, <em>Bromelain</em> in roher Ananas) spalten
                 unter Wasseraufnahme gezielt die <strong>kovalenten Peptidbindungen</strong> der Gelatine –
-                <strong>die Primärstruktur wird zerstört!</strong>
+                <strong>die Primärstruktur wird zerstört.</strong>
               </p>
               <p class="denat-praxis">
                 <strong>Praxisbezug:</strong> Die entstandenen kurzen Peptidbruchstücke sind zu klein, um beim Abkühlen auf 10 °C stabile Tripelhelix-Knoten zu knüpfen – die Panna Cotta bleibt flüssig.
@@ -662,8 +701,7 @@
             Weiter zu Strang B: Kohlenhydrate →
           </button>
           <button type="button" class="btn btn-outline" onclick="switchModule('modul-synthese')">
-            Direkt zu Synthese &amp; Vergleich ⚖️
-          </button>
+            Direkt zu Synthese &amp; Vergleich </button>
         </div>
       </div>
     </section>
@@ -699,7 +737,7 @@
         <div class="focus-box carbo-theme">
           <div class="focus-box-header">
             <div class="focus-box-title">
-              <span>⚡</span> Funktionelle Gruppen: Die Carbonylgruppe – Aldosen vs. Ketosen
+              <span></span> Funktionelle Gruppen: Die Carbonylgruppe – Aldosen vs. Ketosen
             </div>
           </div>
 
@@ -737,7 +775,7 @@
         <div class="focus-box carbo-theme">
           <div class="focus-box-header">
             <div class="focus-box-title">
-              <span>📐</span> Stereochemie: Chiralitätszentren &amp; Fischer-Projektionsformeln
+              <span></span> Stereochemie: Chiralitätszentren &amp; Fischer-Projektionsformeln
             </div>
           </div>
 
@@ -774,12 +812,12 @@
                 <p><strong>Warum sind C2–C5 Chiralitätszentren?</strong></p>
                 <div style="background: var(--bg-primary); padding: 0.85rem; border-radius: 8px; margin-bottom: 0.85rem;">
                   <span class="chiral-badge">C2*</span> bindet: −CHO, −OH, −H und die Kette C3–C6<br>
-                  <span class="chiral-badge">C3*</span> bindet: C1–C2-Rest, −OH (links!), −H und C4–C6<br>
+                  <span class="chiral-badge">C3*</span> bindet: C1–C2-Rest, −OH (links), −H und C4–C6<br>
                   <span class="chiral-badge">C4*</span> bindet: C1–C3-Rest, −OH, −H und C5–C6<br>
-                  <span class="chiral-badge">C5*</span> bindet: C1–C4-Rest, −OH (D-Reihe!), −H und −CH₂OH
+                  <span class="chiral-badge">C5*</span> bindet: C1–C4-Rest, −OH (D-Reihe), −H und −CH₂OH
                 </div>
                 <div class="info-alert" style="margin: 0; font-size: 0.85rem;">
-                  <strong>Wichtig:</strong> C6 (−CH₂OH) trägt zwei identische H-Atome und ist achiral. Auch C1 (−CH=O) ist in der offenen Kette wegen der Doppelbindung noch <em>kein</em> Chiralitätszentrum (nur 3 Bindungspartner) – erst beim <strong>Ringschluss</strong> im nächsten Schritt entstehen dort 4 verschiedene Substituenten und damit ein <strong>5. Chiralitätszentrum</strong>!
+                  <strong>Wichtig:</strong> C6 (−CH₂OH) trägt zwei identische H-Atome und ist achiral. Auch C1 (−CH=O) ist in der offenen Kette wegen der Doppelbindung noch <em>kein</em> Chiralitätszentrum (nur 3 Bindungspartner) – erst beim <strong>Ringschluss</strong> im nächsten Schritt entstehen dort 4 verschiedene Substituenten und damit ein <strong>5. Chiralitätszentrum</strong>.
                 </div>
               </div>
             </div>
@@ -790,7 +828,7 @@
         <div class="focus-box carbo-theme">
           <div class="focus-box-header">
             <div class="focus-box-title">
-              <span>🔄</span> Reaktionsmechanismus: Intramolekulares Halbacetal &amp; Haworth-Projektion
+              <span></span> Reaktionsmechanismus: Intramolekulares Halbacetal &amp; Haworth-Projektion
             </div>
           </div>
 
@@ -803,18 +841,18 @@
           <!-- Interaktiver Ringschluss-Schritt-Explorer -->
           <div class="chem-step-explorer">
             <div style="margin-bottom: 0.85rem; font-weight: 700; color: var(--color-carbo); font-size: 0.95rem;">
-              🔬 Schritt-für-Schritt-Ringschluss: Vom offenkettigen Aldehyd zur α-/β-D-Glucopyranose:
+              Schritt-für-Schritt-Ringschluss: Vom offenkettigen Aldehyd zur α-/β-D-Glucopyranose:
             </div>
 
             <div class="step-tabs-bar" id="haworthStepTabs" role="tablist" aria-label="Phasen des Glucose-Ringschlusses">
               <button type="button" role="tab" aria-selected="true" class="step-tab-btn active carbo-active" data-step="1">
-                <span>1️⃣ Phase 1: Carbonylzentrum &amp; C5-OH</span>
+                <span>Phase 1: Carbonylzentrum &amp; C5-OH</span>
               </button>
               <button type="button" role="tab" aria-selected="false" class="step-tab-btn" data-step="2">
-                <span>2️⃣ Phase 2: Faltung &amp; nucleophiler Angriff</span>
+                <span>Phase 2: Faltung &amp; nucleophiler Angriff</span>
               </button>
               <button type="button" role="tab" aria-selected="false" class="step-tab-btn" data-step="3">
-                <span>3️⃣ Phase 3: Haworth-Ring (α- vs. β-Anomer)</span>
+                <span>Phase 3: Haworth-Ring (α- vs. β-Anomer)</span>
               </button>
             </div>
 
@@ -825,11 +863,11 @@
 
           <!-- FLoH-Regel Box (einmalig und zentral) -->
           <div class="floh-rule-box">
-            <div class="floh-icon" aria-hidden="true">🪰</div>
+            <div class="floh-icon" aria-hidden="true"></div>
             <div class="floh-content">
               <h4>Die FLoH-Regel: Übersetzung von Fischer nach Haworth</h4>
               <p>
-                <strong>F</strong>ischer <strong>l</strong>inks = <strong>o</strong>ben <strong>H</strong>aworth!
+                <strong>F</strong>ischer <strong>l</strong>inks = <strong>o</strong>ben <strong>H</strong>aworth.
                 Substituenten, die in der Fischer-Projektion nach <strong>links</strong> zeigen (C3-OH), stehen im Haworth-Sechsring nach <strong>oben</strong>.
                 Substituenten auf der <strong>rechten</strong> Seite (C2-OH, C4-OH) stehen nach <strong>unten</strong>. Die C6-CH₂OH-Gruppe ragt bei D-Zuckern nach <strong>oben</strong>.
               </p>
@@ -851,15 +889,15 @@
         <!-- Interaktiver Disaccharid-Kondensations-Simulator -->
         <div class="chem-step-explorer">
           <div style="margin-bottom: 0.85rem; font-weight: 700; color: var(--color-carbo); font-size: 0.95rem;">
-            ⚡ Interaktiver Kondensations-Simulator: Wähle das Reaktionsbeispiel:
+            Interaktiver Kondensations-Simulator: Wähle das Reaktionsbeispiel:
           </div>
 
           <div class="step-tabs-bar" id="disaccharideTabs" role="tablist" aria-label="Disaccharid-Beispiele">
             <button type="button" role="tab" aria-selected="true" class="step-tab-btn active carbo-active" data-disaccharide="maltose">
-              <span>🔗 Maltose (α-1,4 • Baustein der Stärke)</span>
+              <span>Maltose (α-1,4 • Baustein der Stärke)</span>
             </button>
             <button type="button" role="tab" aria-selected="false" class="step-tab-btn" data-disaccharide="saccharose">
-              <span>🍬 Saccharose (α-1,β-2 • Zucker im Panna-Cotta-Rezept)</span>
+              <span>Saccharose (α-1,β-2 • Zucker im Panna-Cotta-Rezept)</span>
             </button>
           </div>
 
@@ -968,10 +1006,10 @@
 
               <div class="reaction-action-bar">
                 <button id="btnPerformMaltoseReaction" type="button" class="btn btn-carbo">
-                  ⚡ Kondensation auslösen (glykosidische Bindung knüpfen)
+                  Kondensation auslösen (glykosidische Bindung knüpfen)
                 </button>
                 <button id="btnResetMaltoseReaction" type="button" class="btn btn-outline">
-                  🔄 Zurücksetzen
+                  Zurücksetzen
                 </button>
               </div>
             </div>
@@ -989,7 +1027,7 @@
                 <ul>
                   <li><strong>Edukte:</strong> Links α-D-Glucopyranose (Sechsring, anomere C1-OH-Gruppe unten) und rechts β-D-Fructofuranose (Fünfring, um 180° gekippt dargestellt, sodass C2 links steht und seine anomere OH-Gruppe nach unten zeigt).</li>
                   <li><strong>Kondensation (+ H₂O als Nebenprodukt):</strong> Unter Abspaltung eines Wassermoleküls verbinden sich die beiden Monosaccharide über ein gemeinsames Sauerstoffatom (Vollacetal).</li>
-                  <li><strong>Besonderheit Saccharose (α-1,β-2-glykosidische Bindung):</strong> Da <em>beide</em> anomeren Zentren (C1 der Glucose und C2 der Fructose) an der Bindung beteiligt sind, existiert keine freie Halbacetal-Gruppe mehr – Saccharose ist ein <strong>nicht-reduzierender Zucker</strong> (Benedict-Probe negativ!).</li>
+                  <li><strong>Besonderheit Saccharose (α-1,β-2-glykosidische Bindung):</strong> Da <em>beide</em> anomeren Zentren (C1 der Glucose und C2 der Fructose) an der Bindung beteiligt sind, existiert keine freie Halbacetal-Gruppe mehr – Saccharose ist ein <strong>nicht-reduzierender Zucker</strong> (Benedict-Probe negativ).</li>
                 </ul>
               </div>
             </div>
@@ -1000,7 +1038,7 @@
         <div class="focus-box carbo-theme" style="margin-top: 1.5rem;">
           <div class="focus-box-header">
             <div class="focus-box-title">
-              <span>🍬</span> Bindungseigenschaften, wichtige Disaccharide &amp; Hydrolyse
+              <span></span> Bindungseigenschaften, wichtige Disaccharide &amp; Hydrolyse
             </div>
           </div>
 
@@ -1020,7 +1058,7 @@
             <div class="card criteria-card">
               <h5 style="color: var(--color-danger);">3. Säurekatalysierte &amp; enzymatische Hydrolyse</h5>
               <p>
-                Die Umkehrung der Kondensation ist die <strong>Hydrolyse</strong> (Spaltung der glykosidischen Bindung unter Verbrauch von H₂O). Sie erfolgt säurekatalysiert (z. B. beim Kochen von Saccharose mit Zitronensäure zu <em>Invertzucker</em>) oder durch spezifische Enzyme wie Amylase und Lactase – <strong>nicht jedoch durch Proteasen</strong> wie Actinidain/Bromelain!
+                Die Umkehrung der Kondensation ist die <strong>Hydrolyse</strong> (Spaltung der glykosidischen Bindung unter Verbrauch von H₂O). Sie erfolgt säurekatalysiert (z. B. beim Kochen von Saccharose mit Zitronensäure zu <em>Invertzucker</em>) oder durch spezifische Enzyme wie Amylase und Lactase – <strong>nicht jedoch durch Proteasen</strong> wie Actinidain/Bromelain.
               </p>
             </div>
           </div>
@@ -1137,7 +1175,7 @@
             <ul>
               <li><strong>Verknüpfung:</strong> Rein <strong>β-1,4-glykosidisch</strong> unverzweigt; jeder zweite Baustein ist um 180° um die Längsachse gewendet.</li>
               <li><strong>Raumstruktur:</strong> Keine Helix, sondern eine völlig gestreckte, bandförmige Kette.</li>
-              <li><strong>Kein Gelbildner:</strong> Nachbarketten lagern sich über extrem dichte H-Brücken zu wasserunlöslichen, reißfesten Faserbündeln (Fibrillen) zusammen – deshalb geliert Cellulose nicht!</li>
+              <li><strong>Kein Gelbildner:</strong> Nachbarketten lagern sich über extrem dichte H-Brücken zu wasserunlöslichen, reißfesten Faserbündeln (Fibrillen) zusammen – deshalb geliert Cellulose nicht.</li>
             </ul>
           </div>
         </div>
@@ -1147,7 +1185,7 @@
           <p>
             Damit schließt sich der Kreis zu Modul 0: <strong>Iota-Carrageen</strong> ist wie Stärke ein Polysaccharid (aufgebaut aus Galactose-Einheiten), trägt aber zusätzlich <strong>negativ geladene Sulfatgruppen (−OSO₃⁻)</strong>.
             Das trockene Mischen mit Zucker verhindert ein Verklumpen der polaren Ketten beim Einrühren. Erst beim Aufkochen (&gt; 80 °C) lösen sich die Ketten vollständig zum Sol.
-            Beim Abkühlen auf <strong>30–35 °C</strong> legen sich die Ketten zu stabilen <strong>Doppelhelices</strong> zusammen, die sowohl über <strong>Wasserstoffbrücken</strong> als auch elektrostatisch über <strong>Ca²⁺-Ionenbrücken aus Milch und Sahne</strong> verknüpft werden. Dieses hochstabile 3D-Netzwerk erklärt, warum bereits 0,15 g Carrageen für eine feste Panna Cotta genügen – und warum sie weder durch Proteasen (Kiwi/Ananas) noch bei Zimmertemperatur zerfließt!
+            Beim Abkühlen auf <strong>30–35 °C</strong> legen sich die Ketten zu stabilen <strong>Doppelhelices</strong> zusammen, die sowohl über <strong>Wasserstoffbrücken</strong> als auch elektrostatisch über <strong>Ca²⁺-Ionenbrücken aus Milch und Sahne</strong> verknüpft werden. Dieses hochstabile 3D-Netzwerk erklärt, warum bereits 0,15 g Carrageen für eine feste Panna Cotta genügen – und warum sie weder durch Proteasen (Kiwi/Ananas) noch bei Zimmertemperatur zerfließt.
           </p>
         </div>
       </div>
@@ -1157,7 +1195,7 @@
           ← Zurück zu Strang A: Proteine
         </button>
         <button type="button" class="btn btn-primary" onclick="switchModule('modul-synthese')">
-          Weiter zu Synthese &amp; Vergleich ⚖️ →
+          Weiter zu Synthese &amp; Vergleich →
         </button>
       </div>
     </section>
@@ -1199,7 +1237,7 @@
             </tr>
             <tr>
               <th scope="row">Chiralität &amp; Asymmetrie</th>
-              <td><strong>1 Chiralitätszentrum</strong> am Cα bei 19 von 20 proteinogenen Aminosäuren.<br><em>Ausnahme:</em> Glycin (R = H) ist achiral!</td>
+              <td><strong>1 Chiralitätszentrum</strong> am Cα bei 19 von 20 proteinogenen Aminosäuren.<br><em>Ausnahme:</em> Glycin (R = H) ist achiral.</td>
               <td><strong>4 Chiralitätszentren</strong> (C2–C5 bei D-Glucose; 3 bei D-Fructose). Beim Ringschluss entsteht am anomeren C1 (bzw. C2) ein weiteres Chiralitätszentrum.</td>
             </tr>
             <tr>
@@ -1220,7 +1258,7 @@
             <tr>
               <th scope="row">Makromoleküle &amp; Architekturebenen</th>
               <td><strong>Polypeptide &amp; Proteine:</strong> Primär-, Sekundär- (α-Helix/β-Faltblatt), Tertiär- und Quartärstruktur (z. B. Kollagen-Tripelhelix)</td>
-              <td><strong>Polysaccharide:</strong> Stärke (helikale Amylose + verzweigtes Amylopektin), Cellulose (β-1,4, gestreckte Fasern – kein Gel!), Carrageen</td>
+              <td><strong>Polysaccharide:</strong> Stärke (helikale Amylose + verzweigtes Amylopektin), Cellulose (β-1,4, gestreckte Fasern – kein Gel), Carrageen</td>
             </tr>
             <tr>
               <th scope="row">Strukturstabilisierende Kräfte</th>
@@ -1269,7 +1307,7 @@
           ← Zurück zu Strang B: Kohlenhydrate
         </button>
         <button type="button" class="btn btn-primary" onclick="switchModule('modul-diagnose')">
-          Weiter zu Diagnose &amp; Portfolio ✓ →
+          Weiter zu Diagnose &amp; Portfolio →
         </button>
       </div>
     </section>
@@ -1538,10 +1576,10 @@
 
           <div class="quiz-btn-bar">
             <button type="button" id="btnSubmitQuiz" class="btn btn-primary">
-              ✓ Quiz auswerten &amp; Punkte speichern
+              Quiz auswerten &amp; Punkte speichern
             </button>
             <button type="button" id="btnResetQuiz" class="btn btn-outline">
-              🔄 Quiz zurücksetzen
+              Quiz zurücksetzen
             </button>
           </div>
         </form>
@@ -1571,17 +1609,17 @@
           </div>
           <label class="visually-hidden" for="transferTask1Text">Deine Antwort zu Aufgabe 1</label>
           <textarea id="transferTask1Text" class="task-textarea" rows="5"
-            placeholder="Deine ausführliche Antwort zu Aufgabe 1 hier eintragen..."></textarea>
+            placeholder="Deine ausführliche Antwort zu Aufgabe 1 hier eintragen.."></textarea>
 
           <div class="solution-toggle-wrap">
             <button type="button" class="btn btn-sm btn-outline toggle-sol-btn" data-sol="sol1" data-points="5" aria-expanded="false">
-              👁️ Musterlösung &amp; Kriterien einblenden [5 BE]
+              Musterlösung &amp; Kriterien einblenden [5 BE]
             </button>
             <div id="sol1" class="solution-box hidden">
               <h5>Erwartungshorizont / Musterlösung:</h5>
               <ul>
                 <li><strong>a) L-Alanin vs. Glycin [2 BE]:</strong> L-Alanin trägt am zentralen Cα-Atom vier verschiedene Substituenten (−COOH, −NH₂, −H, −CH₃) und ist daher chiral (Bild und Spiegelbild nicht deckungsgleich). Bei Glycin ist der Rest R = −H; somit sind zwei identische H-Atome am Cα gebunden → Spiegelebene vorhanden, achiral.</li>
-                <li><strong>b) Ringschluss der D-Glucose [3 BE]:</strong> Durch den nucleophilen Angriff der C5-OH-Gruppe auf das Carbonyl-C1 (Aldehydgruppe) öffnet sich die C=O-Doppelbindung zum Halbacetal. Das C1-Atom trägt nun vier verschiedene Bindungspartner (−H, −OH, Ringsauerstoff, C2) und wird zum neuen (5.) anomeren Chiralitätszentrum. Steht die neue C1-OH-Gruppe in Haworth-Projektion unten (trans zu C6-CH₂OH), liegt α-D-Glucopyranose vor; steht sie oben (cis), liegt β-D-Glucopyranose vor.</li>
+                <li><strong>b) Ringschluss der D-Glucose [3 BE]:</strong> Durch den nucleophilen Angriff der C5-OH-Gruppe auf das Carbonyl-C1 (Aldehydgruppe) öffnet sich die C=O-Doppelbindung zum Halbacetal. Das C1-Atom trägt nun vier verschiedene Bindungspartner (−H, −OH, Ringsauerstoff, C2) und wird zum neuen (5) anomeren Chiralitätszentrum. Steht die neue C1-OH-Gruppe in Haworth-Projektion unten (trans zu C6-CH₂OH), liegt α-D-Glucopyranose vor; steht sie oben (cis), liegt β-D-Glucopyranose vor.</li>
               </ul>
             </div>
           </div>
@@ -1602,11 +1640,11 @@
           </div>
           <label class="visually-hidden" for="transferTask2Text">Deine Antwort zu Aufgabe 2</label>
           <textarea id="transferTask2Text" class="task-textarea" rows="5"
-            placeholder="Deine ausführliche Antwort zu Aufgabe 2 hier eintragen..."></textarea>
+            placeholder="Deine ausführliche Antwort zu Aufgabe 2 hier eintragen.."></textarea>
 
           <div class="solution-toggle-wrap">
             <button type="button" class="btn btn-sm btn-outline toggle-sol-btn" data-sol="sol2" data-points="6" aria-expanded="false">
-              👁️ Musterlösung &amp; Kriterien einblenden [6 BE]
+              Musterlösung &amp; Kriterien einblenden [6 BE]
             </button>
             <div id="sol2" class="solution-box hidden">
               <h5>Erwartungshorizont / Musterlösung:</h5>
@@ -1633,11 +1671,11 @@
           </div>
           <label class="visually-hidden" for="transferTask3Text">Deine Antwort zu Aufgabe 3</label>
           <textarea id="transferTask3Text" class="task-textarea" rows="5"
-            placeholder="Deine ausführliche Antwort zu Aufgabe 3 hier eintragen..."></textarea>
+            placeholder="Deine ausführliche Antwort zu Aufgabe 3 hier eintragen.."></textarea>
 
           <div class="solution-toggle-wrap">
             <button type="button" class="btn btn-sm btn-outline toggle-sol-btn" data-sol="sol3" data-points="5" aria-expanded="false">
-              👁️ Musterlösung &amp; Kriterien einblenden [5 BE]
+              Musterlösung &amp; Kriterien einblenden [5 BE]
             </button>
             <div id="sol3" class="solution-box hidden">
               <h5>Erwartungshorizont / Musterlösung:</h5>
@@ -1665,11 +1703,11 @@
           </div>
           <label class="visually-hidden" for="transferTask4Text">Deine Antwort zu Aufgabe 4</label>
           <textarea id="transferTask4Text" class="task-textarea" rows="5"
-            placeholder="Deine ausführliche Antwort zu Aufgabe 4 hier eintragen..."></textarea>
+            placeholder="Deine ausführliche Antwort zu Aufgabe 4 hier eintragen.."></textarea>
 
           <div class="solution-toggle-wrap">
             <button type="button" class="btn btn-sm btn-outline toggle-sol-btn" data-sol="sol4" data-points="6" aria-expanded="false">
-              👁️ Musterlösung &amp; Kriterien einblenden [6 BE]
+              Musterlösung &amp; Kriterien einblenden [6 BE]
             </button>
             <div id="sol4" class="solution-box hidden">
               <h5>Erwartungshorizont / Musterlösung:</h5>
@@ -1698,9 +1736,9 @@
               <strong>Molekülstruktur &amp; Stereochemie (BP 3.3.3-3):</strong> Ich kann die Molekülstruktur von Monosacchariden (Aldo-/Ketohexose, Fischer- und Haworth-Projektion, FLoH-Regel, α/β-Anomere) und 2-Aminosäuren (Zwitterion am IEP, Chiralität, Sonderfall Glycin) erklären.
             </div>
             <div class="comp-eval-btns">
-              <button type="button" class="comp-btn btn-green" data-val="green" aria-pressed="false" title="Sicher verstanden">🟢</button>
-              <button type="button" class="comp-btn btn-yellow" data-val="yellow" aria-pressed="false" title="Teilweise verstanden">🟡</button>
-              <button type="button" class="comp-btn btn-red" data-val="red" aria-pressed="false" title="Wiederholungsbedarf">🔴</button>
+              <button type="button" class="comp-btn btn-green" data-val="green" aria-pressed="false" title="Sicher verstanden"></button>
+              <button type="button" class="comp-btn btn-yellow" data-val="yellow" aria-pressed="false" title="Teilweise verstanden"></button>
+              <button type="button" class="comp-btn btn-red" data-val="red" aria-pressed="false" title="Wiederholungsbedarf"></button>
             </div>
           </div>
 
@@ -1709,9 +1747,9 @@
               <strong>Verknüpfung zu Makromolekülen (BP 3.3.3-4):</strong> Ich kann die Kondensation zu Disacchariden (Maltose, Saccharose) und Dipeptiden sowie den Aufbau von Polysacchariden (Amylose, Amylopektin, Cellulose) und Proteinen (Primär- bis Quartärstruktur) erklären.
             </div>
             <div class="comp-eval-btns">
-              <button type="button" class="comp-btn btn-green" data-val="green" aria-pressed="false" title="Sicher verstanden">🟢</button>
-              <button type="button" class="comp-btn btn-yellow" data-val="yellow" aria-pressed="false" title="Teilweise verstanden">🟡</button>
-              <button type="button" class="comp-btn btn-red" data-val="red" aria-pressed="false" title="Wiederholungsbedarf">🔴</button>
+              <button type="button" class="comp-btn btn-green" data-val="green" aria-pressed="false" title="Sicher verstanden"></button>
+              <button type="button" class="comp-btn btn-yellow" data-val="yellow" aria-pressed="false" title="Teilweise verstanden"></button>
+              <button type="button" class="comp-btn btn-red" data-val="red" aria-pressed="false" title="Wiederholungsbedarf"></button>
             </div>
           </div>
 
@@ -1720,9 +1758,9 @@
               <strong>Struktur-Eigenschafts-Transfer (Gelbildung &amp; Stabilität):</strong> Ich kann den Sol-Gel-Übergang über Verknäulung und Hydratisierung erklären, Gele aus Gelatine vs. Carrageen/Stärke gegen Cellulose abgrenzen und Denaturierung von enzymatischer Hydrolyse unterscheiden.
             </div>
             <div class="comp-eval-btns">
-              <button type="button" class="comp-btn btn-green" data-val="green" aria-pressed="false" title="Sicher verstanden">🟢</button>
-              <button type="button" class="comp-btn btn-yellow" data-val="yellow" aria-pressed="false" title="Teilweise verstanden">🟡</button>
-              <button type="button" class="comp-btn btn-red" data-val="red" aria-pressed="false" title="Wiederholungsbedarf">🔴</button>
+              <button type="button" class="comp-btn btn-green" data-val="green" aria-pressed="false" title="Sicher verstanden"></button>
+              <button type="button" class="comp-btn btn-yellow" data-val="yellow" aria-pressed="false" title="Teilweise verstanden"></button>
+              <button type="button" class="comp-btn btn-red" data-val="red" aria-pressed="false" title="Wiederholungsbedarf"></button>
             </div>
           </div>
         </div>
@@ -1739,7 +1777,7 @@
             </p>
           </div>
           <button id="btnGeneratePortfolio" type="button" class="btn btn-primary btn-lg">
-            🖨️ Portfolio drucken / als PDF speichern
+            Portfolio drucken / als PDF speichern
           </button>
         </div>
       </div>
@@ -1749,7 +1787,7 @@
           ← Zurück zu Synthese &amp; Vergleich
         </button>
         <button type="button" class="btn btn-outline" onclick="switchModule('modul-0')">
-          🏠 Zurück zum Panna Cotta Labor
+          Zurück zum Panna Cotta Labor
         </button>
       </div>
     </section>

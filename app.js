@@ -121,14 +121,14 @@ function setupAccessibleTabs(containerSelector, activeClasses, onSelect) {
 
 function initTheme() {
   const toggleBtn = document.getElementById('themeToggleBtn');
-  const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'light';
-  document.documentElement.setAttribute('data-theme', savedTheme);
+  const qTheme = new URLSearchParams(window.location.search).get('theme'); const savedTheme = (qTheme === 'light' || qTheme === 'dark') ? qTheme : (localStorage.getItem(STORAGE_KEYS.THEME) || 'light');
+  document.documentElement.setAttribute('data-theme', savedTheme); const _m = document.querySelector('meta[name="color-scheme"]'); if (_m) _m.content = savedTheme;
 
   if (!toggleBtn) return;
   toggleBtn.addEventListener('click', () => {
     const currentTheme = document.documentElement.getAttribute('data-theme');
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', newTheme);
+    document.documentElement.setAttribute('data-theme', newTheme); const _m = document.querySelector('meta[name="color-scheme"]'); if (_m) _m.content = newTheme;
     localStorage.setItem(STORAGE_KEYS.THEME, newTheme);
   });
 }
@@ -896,7 +896,7 @@ const PROTEIN_LEVEL_DATA = {
     graphic: `
       <div style="display: flex; justify-content: center; align-items: stretch; gap: 1rem; padding: 0.75rem; flex-wrap: wrap;">
         <div style="flex: 1; min-width: 210px; border: 2px solid var(--color-protein); padding: 1rem; border-radius: 8px; text-align: center; background: var(--bg-secondary);">
-          <div style="font-size: 1.4rem;" aria-hidden="true">🧬 🧬 🧬</div>
+          <div style="font-size: 1.4rem;" aria-hidden="true"></div>
           <div style="font-weight: 800; font-size: 0.95rem; margin-top: 0.35rem; color: var(--color-protein);">Kollagen-Tripelhelix (Quartärstruktur)</div>
           <div style="font-size: 0.82rem; color: var(--color-text-muted); margin-top: 0.35rem;">3 verdrillte Polypeptidketten, durch H-Brücken &amp; kovalente Quervernetzungen fest gebündelt.</div>
         </div>
@@ -906,7 +906,7 @@ const PROTEIN_LEVEL_DATA = {
           <span>&lt; 60 °C (Sol)</span>
         </div>
         <div style="flex: 1; min-width: 210px; border: 2px solid var(--color-accent); padding: 1rem; border-radius: 8px; text-align: center; background: var(--bg-secondary);">
-          <div style="font-size: 1.4rem;" aria-hidden="true">🕸️ 💧</div>
+          <div style="font-size: 1.4rem;" aria-hidden="true"></div>
           <div style="font-weight: 800; font-size: 0.95rem; margin-top: 0.35rem; color: var(--color-accent);">Gelatine-3D-Netzwerk (bei ca. 10 °C)</div>
           <div style="font-size: 0.82rem; color: var(--color-text-muted); margin-top: 0.35rem;">Gelöste Stränge lagern sich beim Kühlen abschnittsweise wieder zu Tripelhelix-Knoten (Junction Zones) zusammen und binden H₂O.</div>
         </div>
@@ -1390,7 +1390,7 @@ function initQuiz() {
       feedbackEl.textContent = '';
 
       if (!selectedRadio) {
-        feedbackEl.textContent = '⚠️ Bitte wähle eine Antwort aus.';
+        feedbackEl.textContent = 'Bitte wähle eine Antwort aus.';
         feedbackEl.className = 'q-feedback visible';
         feedbackEl.style.color = 'var(--color-warning)';
         return;
@@ -1403,13 +1403,13 @@ function initQuiz() {
       if (isCorrect) {
         score += points;
         selectedRadio.parentElement.classList.add('is-correct');
-        statusSpan.textContent = `✓ Richtig! (+${points} BE)`;
+        statusSpan.textContent = `Richtig (+${points} BE)`;
         feedbackEl.style.color = 'var(--color-success)';
       } else {
         selectedRadio.parentElement.classList.add('is-wrong');
         const correctLabel = qBox.querySelector('.option-label[data-correct="true"]');
         if (correctLabel) correctLabel.classList.add('is-correct');
-        statusSpan.textContent = `✗ Nicht korrekt (0 von ${points} BE).`;
+        statusSpan.textContent = `Nicht korrekt (0 von ${points} BE).`;
         feedbackEl.style.color = 'var(--color-danger)';
       }
       feedbackEl.appendChild(statusSpan);
@@ -1484,8 +1484,8 @@ function initTransferTasks() {
       solBox.classList.toggle('hidden', !showSolution);
       btn.setAttribute('aria-expanded', String(showSolution));
       btn.textContent = showSolution
-        ? '🙈 Musterlösung ausblenden'
-        : `👁️ Musterlösung & Kriterien einblenden [${points} BE]`;
+        ? 'Musterlösung ausblenden'
+        : `Musterlösung & Kriterien einblenden [${points} BE]`;
     });
   });
 }
